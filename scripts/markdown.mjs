@@ -5,7 +5,7 @@ import { site } from "./site.mjs";
 export const markdown = new MarkdownIt({ html: false });
 export const escape = markdown.utils.escapeHtml;
 
-export function section(source, title) {
+export function section(source, title, { heading = null } = {}) {
   const tokens = markdown.parse(source, {});
   const start = tokens.findIndex(
     (token, index) =>
@@ -15,10 +15,10 @@ export function section(source, title) {
   const end = tokens.findIndex(
     (token, index) => index > start && token.type === "heading_open" && token.tag === "h2",
   );
-  return source
-    .split("\n")
-    .slice(tokens[start].map[0], end < 0 ? undefined : tokens[end].map[0])
-    .join("\n");
+  const lines = source.split("\n");
+  const endLine = end < 0 ? undefined : tokens[end].map[0];
+  if (heading) return [`## ${heading}`, ...lines.slice(tokens[start].map[1], endLine)].join("\n");
+  return lines.slice(tokens[start].map[0], endLine).join("\n");
 }
 
 export function rewriteLink(href, { repository, revision, path, anchors }) {
@@ -32,17 +32,19 @@ export function rewriteLink(href, { repository, revision, path, anchors }) {
   return `https://github.com/${repository}/blob/${revision}/${sourcePath}${target.search}${target.hash}`;
 }
 
-export function renderMarkdown(source, identity, { inline = false } = {}) {
+export function renderMarkdown(source, identity, { inline = false, headingOffset = 0 } = {}) {
   const tokens = inline ? markdown.parseInline(source, {}) : markdown.parse(source, {});
   const slugger = new GithubSlugger();
   const headings = [];
   for (let index = 0; index < tokens.length; index++) {
     if (tokens[index].type !== "heading_open") continue;
+    const level = Math.min(6, Number(tokens[index].tag.slice(1)) + headingOffset);
+    tokens[index].tag = tokens[index + 2].tag = `h${level}`;
     const inline = tokens[index + 1];
     const text = inline.children.map((child) => child.content).join("");
     const id = slugger.slug(text);
     tokens[index].attrSet("id", id);
-    headings.push({ id, text, level: Number(tokens[index].tag.slice(1)) });
+    headings.push({ id, text, level });
   }
   const anchors = new Set(headings.map(({ id }) => id));
   function visit(token) {
