@@ -76,7 +76,25 @@ for (const path of ["/", "/docs/cli/"]) {
       } else {
         expect(scrolling.scrollWidth).toBe(scrolling.width);
       }
-      await expect(page.locator("#install + p")).toHaveText(installLead);
+      if (site.sources.app) {
+        const install = page.getByRole("region", { name: "Install", exact: true });
+        await expect(install.getByRole("heading", { name: "macOS App" })).toBeVisible();
+        await expect(install.locator("#cli + p")).toHaveText(installLead);
+        await expect(
+          install.getByText("brew install --cask agents-tools/tap/agents-app"),
+        ).toBeVisible();
+        await expect(install.getByText("brew install agents-tools/tap/agents")).toBeVisible();
+        await expect(
+          install.locator(
+            `a[href="https://github.com/${site.sources.app.repository}/releases/latest"]`,
+          ),
+        ).toBeVisible();
+        await expect(
+          page.locator(`.repositories a[href="https://github.com/${site.sources.app.repository}"]`),
+        ).toBeVisible();
+      } else {
+        await expect(page.locator("#install + p")).toHaveText(installLead);
+      }
       await expect(page.locator(".repositories li")).toHaveCount(
         catalog.groups.flatMap((group) => group.repositories).length,
       );

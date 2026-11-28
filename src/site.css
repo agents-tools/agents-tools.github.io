@@ -321,6 +321,9 @@ blockquote {
   pre {
     padding: 16px;
   }
+  .installation pre {
+    white-space: pre-wrap;
+  }
   .repository-group {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;

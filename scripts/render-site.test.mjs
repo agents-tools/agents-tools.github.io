@@ -9,6 +9,7 @@ const inputs = {
   manifest: JSON.parse(await readFile("sources.json", "utf8")),
   catalog: JSON.parse(await readFile("sources/standard/profile/catalog.json", "utf8")),
   readme: await readFile("sources/cli/README.md", "utf8"),
+  appReadme: site.sources.app ? await readFile("sources/app/README.md", "utf8") : undefined,
   reference: await readFile("sources/cli/Documentation/Reference/CLI.md", "utf8"),
   demoSvgs: {
     light: await readFile("sources/cli/.github/assets/terminal/terminal-light.svg", "utf8"),
@@ -253,3 +254,35 @@ test("serves vendored files at paths without hidden segments", () => {
     for (const [, path] of html.matchAll(/(?:src|srcset|href|content)="(\/[^"]*)"/g))
       assert.ok(!path.split("/").some((segment) => segment.startsWith(".")), path);
 });
+
+test(
+  "renders the macOS App and CLI instructions together under Install",
+  { skip: !site.sources.app },
+  () => {
+    const candidate = structuredClone(inputs);
+    candidate.appReadme =
+      "## Install\n[Signed download](Documentation/Release.md)\n### Requirements\nmacOS 15 or later";
+    const document = parse(renderSite(candidate).home);
+    const install = elements(document, "section").find((node) =>
+      node.attrs.some(({ name, value }) => name === "aria-labelledby" && value === "install"),
+    );
+    assert.deepEqual(
+      elements(install, "h3").map((heading) => heading.childNodes[0].value),
+      ["macOS App", "CLI"],
+    );
+    assert.equal(elements(install, "h4")[0].childNodes[0].value, "Requirements");
+    const revision = candidate.manifest.files.find(
+      ({ repository }) => repository === site.sources.app.repository,
+    ).revision;
+    assert.ok(
+      elements(install, "a").some((link) =>
+        link.attrs.some(
+          ({ name, value }) =>
+            name === "href" &&
+            value ===
+              `https://github.com/${site.sources.app.repository}/blob/${revision}/Documentation/Release.md`,
+        ),
+      ),
+    );
+  },
+);

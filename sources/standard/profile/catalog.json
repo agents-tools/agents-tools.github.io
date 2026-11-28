@@ -28,8 +28,13 @@
     }
   },
   "quickstart": {
-    "title": "Get started",
+    "title": "Install Agents",
     "commands": [
+      "# macOS app",
+      "brew install --cask agents-tools/tap/agents-app",
+      "# Or open the latest release to download the macOS app",
+      "open https://github.com/agents-tools/app/releases/latest",
+      "# Command-line tool",
       "brew install agents-tools/tap/agents",
       "agents skills add owner/repo name",
       "agents skills list"
@@ -39,6 +44,14 @@
     {
       "title": "Use agents",
       "repositories": [
+        {
+          "name": "app",
+          "outcome": "Manage agent configuration on macOS 15 or later and review changes before applying them.",
+          "icon": "https://raw.githubusercontent.com/agents-tools/.github/HEAD/profile/assets/icon.png",
+          "kind": "tool",
+          "title": "Agents App",
+          "about": "Native macOS app for managing agent configuration."
+        },
         {
           "name": "cli",
           "outcome": "The agents command: add skills and instructions from local paths, Git repositories or well-known indexes, write them for each agent, restore them from the lock and watch sources for changes.",
@@ -75,7 +88,7 @@
       "repositories": [
         {
           "name": "homebrew-tap",
-          "outcome": "Install agents with Homebrew.",
+          "outcome": "Install the Agents macOS app and command-line tool with Homebrew.",
           "icon": "https://raw.githubusercontent.com/agents-tools/.github/HEAD/profile/assets/icon.png",
           "kind": "distribution",
           "title": "homebrew-tap",

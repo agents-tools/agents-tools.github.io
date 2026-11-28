@@ -24,6 +24,10 @@
         "LICENSE"
       ]
     },
+    "app": {
+      "repository": "agents-tools/app",
+      "paths": ["README.md"]
+    },
     "core": {
       "repository": "agents-tools/core",
       "paths": [".github/assets/logo/logo.svg", "LICENSE"]

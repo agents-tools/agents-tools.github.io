@@ -24,9 +24,9 @@
 
 This repository builds the [agents website](https://agents-tools.github.io/) and its
 [CLI reference](https://agents-tools.github.io/docs/cli/). It owns layout, navigation and section
-headings. All product text and artwork are derived from pinned revisions of the organization catalog
-and CLI documentation; Markdown is rendered at build time. The built site serves its fonts and
-images locally and requires no JavaScript.
+headings. The site renders product text and artwork at build time from pinned revisions of the
+organization catalog and the CLI and App documentation. The built site serves its fonts and images
+locally and requires no JavaScript.
 
 ## Develop
 
@@ -80,7 +80,7 @@ edit these files by hand.
 
 ```sh
 npm run sources:update
-npm run sources:update -- --cli <full-sha> --core <full-sha> --standard <full-sha>
+npm run sources:update -- --cli <full-sha> --app <full-sha> --core <full-sha> --standard <full-sha>
 npm run sources:check
 ```
 
@@ -94,9 +94,10 @@ The organization catalog supplies the promise, secondary line, description, mark
 and outcomes, footer links and maintainer line. Its images are raw GitHub URLs; the site serves only
 their vendored copies, so each must be listed in `sources.json` (the CLI and core logos are vendored
 from their repositories). The CLI README supplies Install, Usage and the demo's alternative text;
-its demo SVGs supply Quick look. The CLI reference supplies `/docs/cli/`. Source-relative Markdown
-links point to the owning revision on GitHub, except links to the CLI reference, which resolve
-locally. Headings use GitHub-compatible anchors.
+its demo SVGs supply Quick look. The App README supplies installation instructions for the macOS
+App. The CLI reference supplies `/docs/cli/`. Source-relative Markdown links point to the owning
+revision on GitHub, except links to the CLI reference, which resolve locally. Headings use
+GitHub-compatible anchors.
 
 The organization supplies the variable font and its license; the CLI supplies the social preview.
 Fonts are converted using the lockfile-pinned `wawoff2` WebAssembly encoder; `sources:check`

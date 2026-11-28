@@ -74,7 +74,7 @@ function svgDimensions(source, theme) {
   return dimensions;
 }
 
-export function renderSite({ manifest, catalog, readme, reference, demoSvgs }) {
+export function renderSite({ manifest, catalog, readme, appReadme, reference, demoSvgs }) {
   const mark = vendoredImage(manifest, catalog.mark);
   for (const { url } of Object.values(catalog.navigation)) validateHttps(url, "navigation");
   if (catalog.maintainer) validateHttps(catalog.maintainer.url, "maintainer");
@@ -87,7 +87,7 @@ export function renderSite({ manifest, catalog, readme, reference, demoSvgs }) {
       icons.set(name, vendoredImage(manifest, icon));
     }
 
-  const { standard, cli } = site.sources;
+  const { standard, cli, app } = site.sources;
   const catalogSource = manifest.files.find(
     (entry) => entry.repository === standard.repository && entry.path === "profile/catalog.json",
   );
@@ -100,7 +100,30 @@ export function renderSite({ manifest, catalog, readme, reference, demoSvgs }) {
     path,
     label,
   });
-  const install = renderMarkdown(section(readme, "Install"), identity("README.md", "Install"));
+  const cliInstall = renderMarkdown(
+    section(readme, "Install", app ? { heading: "CLI" } : {}),
+    identity("README.md", app ? "CLI installation" : "Install"),
+    { headingOffset: app ? 1 : 0 },
+  );
+  let install = cliInstall.html;
+  if (app) {
+    const appSource = manifest.files.find(
+      (entry) => entry.repository === app.repository && entry.path === "README.md",
+    );
+    if (!appSource) throw new Error(`Missing ${app.repository} README source in sources.json`);
+    const appInstall = renderMarkdown(
+      section(appReadme, "Install", { heading: "macOS App" }),
+      {
+        repository: appSource.repository,
+        revision: appSource.revision,
+        path: appSource.path,
+        label: "macOS App installation",
+      },
+      { headingOffset: 1 },
+    );
+    install = `<h2 id="install">Install</h2>${appInstall.html}${cliInstall.html}`;
+  }
+  const installation = `<section class="section prose${app ? " installation" : ""}" aria-labelledby="install">${install}</section>`;
   const usage = renderMarkdown(section(readme, "Usage"), identity("README.md", "Usage"));
   const docs = renderMarkdown(
     reference,
@@ -178,18 +201,19 @@ export function renderSite({ manifest, catalog, readme, reference, demoSvgs }) {
 </html>\n`;
   }
 
+  const quickLook = `<section class="section quick-look"><h2 id="quick-look">Quick look</h2>
+  <!-- html-validate-disable-next prefer-native-element: The region is the section's keyboard scroll container. -->
+  <div class="quick-look-frame" tabindex="0" role="region" aria-labelledby="quick-look"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="${escape(`${demo}terminal-dark.svg`)}">
+    <img src="${escape(`${demo}terminal-light.svg`)}" width="${demoSize.width}" height="${demoSize.height}" alt="${escape(demoAlt)}" fetchpriority="high">
+  </picture></div></section>`;
+
   const home = page(
     "/",
     title,
     `
   <div class="hero"><h1>${escape(title)}</h1><p class="lede">${escape(catalog.secondary)}</p></div>
-  <section class="section quick-look"><h2 id="quick-look">Quick look</h2>
-  <!-- html-validate-disable-next prefer-native-element: The region is the section's keyboard scroll container. -->
-  <div class="quick-look-frame" tabindex="0" role="region" aria-labelledby="quick-look"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="${escape(`${demo}terminal-dark.svg`)}">
-    <img src="${escape(`${demo}terminal-light.svg`)}" width="${demoSize.width}" height="${demoSize.height}" alt="${escape(demoAlt)}" fetchpriority="high">
-  </picture></div></section>
-  <section class="section prose" aria-labelledby="install">${install.html}</section>
+  ${app ? installation + quickLook : quickLook + installation}
   <section class="section prose" aria-labelledby="usage">${usage.html}</section>
   <section class="section" aria-labelledby="repositories"><h2 id="repositories">Repositories</h2>
     <div class="repositories">${catalog.groups.map((group) => `<section class="repository-group"><h3>${escape(group.title)}</h3><ul>${group.repositories.map(({ name, outcome }) => `<li>${imageTag(icons.get(name), 32, "")}<div><a class="repository-name" href="${escape(`https://github.com/${owner}/${name}`)}">${escape(name)}</a><p>${escape(outcome)}</p></div></li>`).join("")}</ul></section>`).join("")}</div>
@@ -213,12 +237,20 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const manifest = JSON.parse(await readFile("sources.json", "utf8"));
   const catalog = JSON.parse(await readFile("sources/standard/profile/catalog.json", "utf8"));
   const readme = await readFile("sources/cli/README.md", "utf8");
+  const appReadme = site.sources.app ? await readFile("sources/app/README.md", "utf8") : undefined;
   const reference = await readFile("sources/cli/Documentation/Reference/CLI.md", "utf8");
   const demoSvgs = {
     light: await readFile(`sources/cli/${DEMO_DIRECTORY}/terminal-light.svg`, "utf8"),
     dark: await readFile(`sources/cli/${DEMO_DIRECTORY}/terminal-dark.svg`, "utf8"),
   };
-  const { home, documentation } = renderSite({ manifest, catalog, readme, reference, demoSvgs });
+  const { home, documentation } = renderSite({
+    manifest,
+    catalog,
+    readme,
+    appReadme,
+    reference,
+    demoSvgs,
+  });
   await rm(".build/site", { recursive: true, force: true });
   for (const [path, html] of [
     ["index.html", home],

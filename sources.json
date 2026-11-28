@@ -3,28 +3,28 @@
   "files": [
     {
       "repository": "agents-tools/.github",
-      "revision": "fae9f2f9e50ba2ad717bb27e5be7b1df2594a3b0",
+      "revision": "da6e2ff53ad1bb2bf3807fece3282fcf94c603a3",
       "path": "profile/catalog.json",
       "file": "sources/standard/profile/catalog.json",
-      "sha256": "74df9b8154643e8b6227c6c6b899b3d8ee8abfada8959a787c5c8b2f3f5d6133"
+      "sha256": "7835a660ee898c12d4109a93e5397b88a996273a3cd2f5618a9d6dbcb424bc64"
     },
     {
       "repository": "agents-tools/.github",
-      "revision": "fae9f2f9e50ba2ad717bb27e5be7b1df2594a3b0",
+      "revision": "da6e2ff53ad1bb2bf3807fece3282fcf94c603a3",
       "path": "profile/assets/icon.png",
       "file": "sources/standard/profile/assets/icon.png",
       "sha256": "58981839dd6ad3f2c1f5ed4273a64563d95f29925b210c338e76216238a73825"
     },
     {
       "repository": "agents-tools/.github",
-      "revision": "fae9f2f9e50ba2ad717bb27e5be7b1df2594a3b0",
+      "revision": "da6e2ff53ad1bb2bf3807fece3282fcf94c603a3",
       "path": ".github/design/fonts/GoogleSansCode[MONO,wght].ttf",
       "file": "sources/standard/.github/design/fonts/GoogleSansCode[MONO,wght].ttf",
       "sha256": "74642762fae66d5883077794a763e1086394b8cb72f2623e456e06359dc5c64b"
     },
     {
       "repository": "agents-tools/.github",
-      "revision": "fae9f2f9e50ba2ad717bb27e5be7b1df2594a3b0",
+      "revision": "da6e2ff53ad1bb2bf3807fece3282fcf94c603a3",
       "path": ".github/design/fonts/GoogleSansCode[MONO,wght].ttf",
       "file": "sources/standard/.github/design/fonts/GoogleSansCode[MONO,wght].woff2",
       "sha256": "ed98cac89efbca1e09b896baf1a48dd95f9feacfa7118d59efa1ad2ab692b924",
@@ -32,7 +32,7 @@
     },
     {
       "repository": "agents-tools/.github",
-      "revision": "fae9f2f9e50ba2ad717bb27e5be7b1df2594a3b0",
+      "revision": "da6e2ff53ad1bb2bf3807fece3282fcf94c603a3",
       "path": ".github/design/fonts/OFL.txt",
       "file": "sources/standard/.github/design/fonts/OFL.txt",
       "sha256": "58d145732eea7ee61940a7eccecad160772b8621171b69b62183a5c7eb967740",
@@ -41,7 +41,7 @@
     },
     {
       "repository": "agents-tools/.github",
-      "revision": "fae9f2f9e50ba2ad717bb27e5be7b1df2594a3b0",
+      "revision": "da6e2ff53ad1bb2bf3807fece3282fcf94c603a3",
       "path": "LICENSE",
       "file": "sources/standard/LICENSE",
       "sha256": "e5161d00bc83bb836971bd3db25271351663b8aa8928eb1b15b58f3c47ccdbeb"
@@ -94,6 +94,13 @@
       "path": "LICENSE",
       "file": "sources/cli/LICENSE",
       "sha256": "e5161d00bc83bb836971bd3db25271351663b8aa8928eb1b15b58f3c47ccdbeb"
+    },
+    {
+      "repository": "agents-tools/app",
+      "revision": "172a9a5435d1eaf2e114e4d6dd381295e543795a",
+      "path": "README.md",
+      "file": "sources/app/README.md",
+      "sha256": "9d3dc02a307c677b65fda9affb550f015a247c06b7de7c102a23c87e4390fcff"
     },
     {
       "repository": "agents-tools/core",
