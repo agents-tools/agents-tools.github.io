@@ -48,70 +48,70 @@
     },
     {
       "repository": "agents-tools/cli",
-      "revision": "60b93eeefe6a216afbd4d6ba450826adcf700425",
+      "revision": "1b387b1c978336066684ad4d1ada59df1201eed4",
       "path": "README.md",
       "file": "sources/cli/README.md",
-      "sha256": "9a817e71c889d29c3c09bd96a28f8e7ff302bb3879ad1b9c6f083cc0ad909540"
+      "sha256": "4818fc8b3f7d3e6de1bb6a90e9c01aade5455d15e735773a5f14fb0840ade237"
     },
     {
       "repository": "agents-tools/cli",
-      "revision": "60b93eeefe6a216afbd4d6ba450826adcf700425",
+      "revision": "1b387b1c978336066684ad4d1ada59df1201eed4",
       "path": "Documentation/Reference/CLI.md",
       "file": "sources/cli/Documentation/Reference/CLI.md",
-      "sha256": "63450d387a021a239c363ae858d310ea730ab2de6847117df96ec5be0a949231"
+      "sha256": "b3c7526e55736b7963a0b2ca2e7a2df83e53d2db08f2f702371b79def2da5d0e"
     },
     {
       "repository": "agents-tools/cli",
-      "revision": "60b93eeefe6a216afbd4d6ba450826adcf700425",
+      "revision": "1b387b1c978336066684ad4d1ada59df1201eed4",
       "path": ".github/assets/terminal/terminal-light.svg",
       "file": "sources/cli/.github/assets/terminal/terminal-light.svg",
-      "sha256": "48c6023cb8aa449d5df82f345dde942ddd3c2af03f7978add1bb6bc8886c7561"
+      "sha256": "206dc1f2f9e59f0de9f4f064977c3532956798ca81ce92707d1d5d42a1a738d1"
     },
     {
       "repository": "agents-tools/cli",
-      "revision": "60b93eeefe6a216afbd4d6ba450826adcf700425",
+      "revision": "1b387b1c978336066684ad4d1ada59df1201eed4",
       "path": ".github/assets/terminal/terminal-dark.svg",
       "file": "sources/cli/.github/assets/terminal/terminal-dark.svg",
-      "sha256": "10d590cd834c59e385fccae7c6a4d2d22c4e0a096528a3b0f87ed37a79fd5a44"
+      "sha256": "94a73d605952fa9fa74499baa9a670feb0daec8b2f36512e2e1374ddbc75a232"
     },
     {
       "repository": "agents-tools/cli",
-      "revision": "60b93eeefe6a216afbd4d6ba450826adcf700425",
+      "revision": "1b387b1c978336066684ad4d1ada59df1201eed4",
       "path": ".github/assets/logo/logo.png",
       "file": "sources/cli/.github/assets/logo/logo.png",
       "sha256": "58981839dd6ad3f2c1f5ed4273a64563d95f29925b210c338e76216238a73825"
     },
     {
       "repository": "agents-tools/cli",
-      "revision": "60b93eeefe6a216afbd4d6ba450826adcf700425",
+      "revision": "1b387b1c978336066684ad4d1ada59df1201eed4",
       "path": ".github/assets/social-preview/social-preview.png",
       "file": "sources/cli/.github/assets/social-preview/social-preview.png",
       "sha256": "0070922e172068512e7c517a61fd0592110a9c786529fa66233502641ae260af"
     },
     {
       "repository": "agents-tools/cli",
-      "revision": "60b93eeefe6a216afbd4d6ba450826adcf700425",
+      "revision": "1b387b1c978336066684ad4d1ada59df1201eed4",
       "path": "LICENSE",
       "file": "sources/cli/LICENSE",
       "sha256": "e5161d00bc83bb836971bd3db25271351663b8aa8928eb1b15b58f3c47ccdbeb"
     },
     {
       "repository": "agents-tools/app",
-      "revision": "172a9a5435d1eaf2e114e4d6dd381295e543795a",
+      "revision": "08d88f89c9c6f36a357ad436729b19101ed04ee0",
       "path": "README.md",
       "file": "sources/app/README.md",
-      "sha256": "9d3dc02a307c677b65fda9affb550f015a247c06b7de7c102a23c87e4390fcff"
+      "sha256": "520f0290b416596c0c63d70afcacb787df146fda686e88b84ff66108b815409a"
     },
     {
       "repository": "agents-tools/core",
-      "revision": "d4e5a4da09e044aa6526cdadd508bcf7a94309a1",
+      "revision": "ce6640adeb53ce0152134547938a6e13472e28b5",
       "path": ".github/assets/logo/logo.svg",
       "file": "sources/core/.github/assets/logo/logo.svg",
       "sha256": "9a1d4bed3e5e0a27b047ad7f4a61dd54436581c23014ff76e79acdd6dd93749e"
     },
     {
       "repository": "agents-tools/core",
-      "revision": "d4e5a4da09e044aa6526cdadd508bcf7a94309a1",
+      "revision": "ce6640adeb53ce0152134547938a6e13472e28b5",
       "path": "LICENSE",
       "file": "sources/core/LICENSE",
       "sha256": "9ae2a33a73825aa7432d20210f675857c47987e6af792f9fc628797b8401f737"
