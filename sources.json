@@ -3,28 +3,28 @@
   "files": [
     {
       "repository": "agents-tools/.github",
-      "revision": "da6e2ff53ad1bb2bf3807fece3282fcf94c603a3",
+      "revision": "b315b0869169645be1d62ac74e1bf3d111d0b500",
       "path": "profile/catalog.json",
       "file": "sources/standard/profile/catalog.json",
       "sha256": "7835a660ee898c12d4109a93e5397b88a996273a3cd2f5618a9d6dbcb424bc64"
     },
     {
       "repository": "agents-tools/.github",
-      "revision": "da6e2ff53ad1bb2bf3807fece3282fcf94c603a3",
+      "revision": "b315b0869169645be1d62ac74e1bf3d111d0b500",
       "path": "profile/assets/icon.png",
       "file": "sources/standard/profile/assets/icon.png",
       "sha256": "58981839dd6ad3f2c1f5ed4273a64563d95f29925b210c338e76216238a73825"
     },
     {
       "repository": "agents-tools/.github",
-      "revision": "da6e2ff53ad1bb2bf3807fece3282fcf94c603a3",
+      "revision": "b315b0869169645be1d62ac74e1bf3d111d0b500",
       "path": ".github/design/fonts/GoogleSansCode[MONO,wght].ttf",
       "file": "sources/standard/.github/design/fonts/GoogleSansCode[MONO,wght].ttf",
       "sha256": "74642762fae66d5883077794a763e1086394b8cb72f2623e456e06359dc5c64b"
     },
     {
       "repository": "agents-tools/.github",
-      "revision": "da6e2ff53ad1bb2bf3807fece3282fcf94c603a3",
+      "revision": "b315b0869169645be1d62ac74e1bf3d111d0b500",
       "path": ".github/design/fonts/GoogleSansCode[MONO,wght].ttf",
       "file": "sources/standard/.github/design/fonts/GoogleSansCode[MONO,wght].woff2",
       "sha256": "ed98cac89efbca1e09b896baf1a48dd95f9feacfa7118d59efa1ad2ab692b924",
@@ -32,7 +32,7 @@
     },
     {
       "repository": "agents-tools/.github",
-      "revision": "da6e2ff53ad1bb2bf3807fece3282fcf94c603a3",
+      "revision": "b315b0869169645be1d62ac74e1bf3d111d0b500",
       "path": ".github/design/fonts/OFL.txt",
       "file": "sources/standard/.github/design/fonts/OFL.txt",
       "sha256": "58d145732eea7ee61940a7eccecad160772b8621171b69b62183a5c7eb967740",
@@ -41,77 +41,77 @@
     },
     {
       "repository": "agents-tools/.github",
-      "revision": "da6e2ff53ad1bb2bf3807fece3282fcf94c603a3",
+      "revision": "b315b0869169645be1d62ac74e1bf3d111d0b500",
       "path": "LICENSE",
       "file": "sources/standard/LICENSE",
       "sha256": "e5161d00bc83bb836971bd3db25271351663b8aa8928eb1b15b58f3c47ccdbeb"
     },
     {
       "repository": "agents-tools/cli",
-      "revision": "1b387b1c978336066684ad4d1ada59df1201eed4",
+      "revision": "fa3a0a86164dd2441dd143acb3da235abb1947af",
       "path": "README.md",
       "file": "sources/cli/README.md",
-      "sha256": "4818fc8b3f7d3e6de1bb6a90e9c01aade5455d15e735773a5f14fb0840ade237"
+      "sha256": "649177093aa939b5481e0330eef06467b03b969b96526de3f3d95eb834b84f08"
     },
     {
       "repository": "agents-tools/cli",
-      "revision": "1b387b1c978336066684ad4d1ada59df1201eed4",
+      "revision": "fa3a0a86164dd2441dd143acb3da235abb1947af",
       "path": "Documentation/Reference/CLI.md",
       "file": "sources/cli/Documentation/Reference/CLI.md",
-      "sha256": "b3c7526e55736b7963a0b2ca2e7a2df83e53d2db08f2f702371b79def2da5d0e"
+      "sha256": "fc93f2d6140845610ecbc96823d348119318f6cb541028b5eb6c5718d3c4311c"
     },
     {
       "repository": "agents-tools/cli",
-      "revision": "1b387b1c978336066684ad4d1ada59df1201eed4",
+      "revision": "fa3a0a86164dd2441dd143acb3da235abb1947af",
       "path": ".github/assets/terminal/terminal-light.svg",
       "file": "sources/cli/.github/assets/terminal/terminal-light.svg",
       "sha256": "206dc1f2f9e59f0de9f4f064977c3532956798ca81ce92707d1d5d42a1a738d1"
     },
     {
       "repository": "agents-tools/cli",
-      "revision": "1b387b1c978336066684ad4d1ada59df1201eed4",
+      "revision": "fa3a0a86164dd2441dd143acb3da235abb1947af",
       "path": ".github/assets/terminal/terminal-dark.svg",
       "file": "sources/cli/.github/assets/terminal/terminal-dark.svg",
       "sha256": "94a73d605952fa9fa74499baa9a670feb0daec8b2f36512e2e1374ddbc75a232"
     },
     {
       "repository": "agents-tools/cli",
-      "revision": "1b387b1c978336066684ad4d1ada59df1201eed4",
+      "revision": "fa3a0a86164dd2441dd143acb3da235abb1947af",
       "path": ".github/assets/logo/logo.png",
       "file": "sources/cli/.github/assets/logo/logo.png",
       "sha256": "58981839dd6ad3f2c1f5ed4273a64563d95f29925b210c338e76216238a73825"
     },
     {
       "repository": "agents-tools/cli",
-      "revision": "1b387b1c978336066684ad4d1ada59df1201eed4",
+      "revision": "fa3a0a86164dd2441dd143acb3da235abb1947af",
       "path": ".github/assets/social-preview/social-preview.png",
       "file": "sources/cli/.github/assets/social-preview/social-preview.png",
       "sha256": "0070922e172068512e7c517a61fd0592110a9c786529fa66233502641ae260af"
     },
     {
       "repository": "agents-tools/cli",
-      "revision": "1b387b1c978336066684ad4d1ada59df1201eed4",
+      "revision": "fa3a0a86164dd2441dd143acb3da235abb1947af",
       "path": "LICENSE",
       "file": "sources/cli/LICENSE",
       "sha256": "e5161d00bc83bb836971bd3db25271351663b8aa8928eb1b15b58f3c47ccdbeb"
     },
     {
       "repository": "agents-tools/app",
-      "revision": "08d88f89c9c6f36a357ad436729b19101ed04ee0",
+      "revision": "2fd8a614ef5437947f5c8257061b9ff6e10af477",
       "path": "README.md",
       "file": "sources/app/README.md",
       "sha256": "520f0290b416596c0c63d70afcacb787df146fda686e88b84ff66108b815409a"
     },
     {
       "repository": "agents-tools/core",
-      "revision": "ce6640adeb53ce0152134547938a6e13472e28b5",
+      "revision": "a5150eb2f728e7babfc9427d7fa47b8bbf941873",
       "path": ".github/assets/logo/logo.svg",
       "file": "sources/core/.github/assets/logo/logo.svg",
       "sha256": "9a1d4bed3e5e0a27b047ad7f4a61dd54436581c23014ff76e79acdd6dd93749e"
     },
     {
       "repository": "agents-tools/core",
-      "revision": "ce6640adeb53ce0152134547938a6e13472e28b5",
+      "revision": "a5150eb2f728e7babfc9427d7fa47b8bbf941873",
       "path": "LICENSE",
       "file": "sources/core/LICENSE",
       "sha256": "9ae2a33a73825aa7432d20210f675857c47987e6af792f9fc628797b8401f737"
