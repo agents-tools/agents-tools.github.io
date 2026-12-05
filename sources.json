@@ -48,49 +48,49 @@
     },
     {
       "repository": "agents-tools/cli",
-      "revision": "fa3a0a86164dd2441dd143acb3da235abb1947af",
+      "revision": "b4817a8318172e3d825b23e565dcd98fc1f6dd9b",
       "path": "README.md",
       "file": "sources/cli/README.md",
-      "sha256": "649177093aa939b5481e0330eef06467b03b969b96526de3f3d95eb834b84f08"
+      "sha256": "ae36b5ae40924fa26a72d6a7e60e509d22eac73b8e1fbaef35cd3a74d47dde19"
     },
     {
       "repository": "agents-tools/cli",
-      "revision": "fa3a0a86164dd2441dd143acb3da235abb1947af",
+      "revision": "b4817a8318172e3d825b23e565dcd98fc1f6dd9b",
       "path": "Documentation/Reference/CLI.md",
       "file": "sources/cli/Documentation/Reference/CLI.md",
-      "sha256": "fc93f2d6140845610ecbc96823d348119318f6cb541028b5eb6c5718d3c4311c"
+      "sha256": "c3f1a2199a4866a99815a9b2cb276f841e18364f1bab4360e9574d13f0b0a6fd"
     },
     {
       "repository": "agents-tools/cli",
-      "revision": "fa3a0a86164dd2441dd143acb3da235abb1947af",
+      "revision": "b4817a8318172e3d825b23e565dcd98fc1f6dd9b",
       "path": ".github/assets/terminal/terminal-light.svg",
       "file": "sources/cli/.github/assets/terminal/terminal-light.svg",
       "sha256": "206dc1f2f9e59f0de9f4f064977c3532956798ca81ce92707d1d5d42a1a738d1"
     },
     {
       "repository": "agents-tools/cli",
-      "revision": "fa3a0a86164dd2441dd143acb3da235abb1947af",
+      "revision": "b4817a8318172e3d825b23e565dcd98fc1f6dd9b",
       "path": ".github/assets/terminal/terminal-dark.svg",
       "file": "sources/cli/.github/assets/terminal/terminal-dark.svg",
       "sha256": "94a73d605952fa9fa74499baa9a670feb0daec8b2f36512e2e1374ddbc75a232"
     },
     {
       "repository": "agents-tools/cli",
-      "revision": "fa3a0a86164dd2441dd143acb3da235abb1947af",
+      "revision": "b4817a8318172e3d825b23e565dcd98fc1f6dd9b",
       "path": ".github/assets/logo/logo.png",
       "file": "sources/cli/.github/assets/logo/logo.png",
       "sha256": "58981839dd6ad3f2c1f5ed4273a64563d95f29925b210c338e76216238a73825"
     },
     {
       "repository": "agents-tools/cli",
-      "revision": "fa3a0a86164dd2441dd143acb3da235abb1947af",
+      "revision": "b4817a8318172e3d825b23e565dcd98fc1f6dd9b",
       "path": ".github/assets/social-preview/social-preview.png",
       "file": "sources/cli/.github/assets/social-preview/social-preview.png",
       "sha256": "0070922e172068512e7c517a61fd0592110a9c786529fa66233502641ae260af"
     },
     {
       "repository": "agents-tools/cli",
-      "revision": "fa3a0a86164dd2441dd143acb3da235abb1947af",
+      "revision": "b4817a8318172e3d825b23e565dcd98fc1f6dd9b",
       "path": "LICENSE",
       "file": "sources/cli/LICENSE",
       "sha256": "e5161d00bc83bb836971bd3db25271351663b8aa8928eb1b15b58f3c47ccdbeb"
@@ -104,14 +104,14 @@
     },
     {
       "repository": "agents-tools/core",
-      "revision": "a5150eb2f728e7babfc9427d7fa47b8bbf941873",
+      "revision": "5869c1769841140a6dc1d1253fd52282d39d886f",
       "path": ".github/assets/logo/logo.svg",
       "file": "sources/core/.github/assets/logo/logo.svg",
       "sha256": "9a1d4bed3e5e0a27b047ad7f4a61dd54436581c23014ff76e79acdd6dd93749e"
     },
     {
       "repository": "agents-tools/core",
-      "revision": "a5150eb2f728e7babfc9427d7fa47b8bbf941873",
+      "revision": "5869c1769841140a6dc1d1253fd52282d39d886f",
       "path": "LICENSE",
       "file": "sources/core/LICENSE",
       "sha256": "9ae2a33a73825aa7432d20210f675857c47987e6af792f9fc628797b8401f737"
