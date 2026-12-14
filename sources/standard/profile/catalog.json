@@ -66,11 +66,11 @@
       "title": "Build on it",
       "repositories": [
         {
-          "name": "core",
+          "name": "agents-core",
           "outcome": "Swift library behind agents and skill: sources, declaration, lock, cache, skills and instructions.",
-          "icon": "https://raw.githubusercontent.com/agents-tools/core/HEAD/.github/assets/logo/logo.svg",
+          "icon": "https://raw.githubusercontent.com/agents-tools/agents-core/HEAD/.github/assets/logo/logo.svg",
           "kind": "library",
-          "title": "core",
+          "title": "agents-core",
           "about": "Swift libraries behind agents and skill: sources, locks, skills, instructions and watch."
         },
         {

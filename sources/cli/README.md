@@ -33,10 +33,11 @@
 Declare skills, instructions, commands, subagents, MCP servers and settings once,
 restore their locked content with `install`, and preview changes before applying
 an update. `agents` supports Codex, Claude Code, Cursor, Gemini CLI, OpenCode, and Antigravity through
-[agents-tools/core](https://github.com/agents-tools/core).
+[agents-tools/agents-core](https://github.com/agents-tools/agents-core).
 
 The executable owns commands and terminal presentation. Core owns source
-resolution, declarations, locks, discovery, installation, and recovery.
+resolution, declarations, locks, discovery, installation, recovery, provider
+credentials and usage.
 
 ## Quick look
 
@@ -118,15 +119,27 @@ agents mcp test local-tools --binding token=TOOLS_TOKEN --json
 agents plugins list --scope user --json
 agents plugins sync --scope user
 agents plugins sync --scope user --apply
+agents credentials cli login codex work
+agents credentials cli exec codex work -- codex
+agents credentials status --json
+agents usage show codex --domain cli --profile work
+agents usage --cached --json
 ```
 
+Use [provider credentials](Documentation/Reference/CLI.md#provider-credentials)
+to run isolated CLI profiles for Codex, Claude Code and Antigravity. On macOS,
+switching a saved app login also changes the default bare CLI login. App
+snapshots and CLI profiles have separate lifetimes. [Usage](Documentation/Reference/CLI.md#usage)
+reports work offline. The [SwiftBar example](Examples/swiftbar-agents.10s.sh)
+uses cached quota for polling and requires `jq`.
+
 Declarations live in `.agent/agents.yaml` for project scope or
-`~/.agents/agents.yaml` for user scope. The [manifest format](https://github.com/agents-tools/core/blob/0.3.4/Documentation/Reference/Manifest.md)
+`~/.agents/agents.yaml` for user scope. The [manifest format](https://github.com/agents-tools/agents-core/blob/0.3.8/Documentation/Reference/Manifest.md)
 uses a versioned YAML mapping. `agents manifest dump --json` prints the
 local declaration as a JSON object with source locations without resolving sources.
 
 Project scope is the default and uses the current directory. User scope is
-selected with `--scope user`. Commands never prompt for confirmation.
+selected with `--scope user`. Agents never prompts for confirmation. Provider login can be interactive.
 
 `watch` subscribes to sources without installing content, reports upstream
 changes since the last `watch seen`, and previews file differences. Removing a
@@ -134,11 +147,14 @@ subscription with `watch remove` keeps installed skills and instructions.
 
 Instructions are Markdown files with front matter, discovered in a source's
 `instructions/` or `.agents/instructions/` directory, or in the project's own
-`.agent/instructions/` as source `.`. Each agent file is generated from its
-sections, a section with `paths` goes to the nested file of the directory its
-patterns share, and Claude is forwarded where needed. A file that agents did not
-generate is taken over only with `--replace`. Use `--agent antigravity` on `instructions add` to install one Markdown rule
-per selected section in `.agents/rules/` (project) or `~/.gemini/config/rules/` (user).
+`.agent/instructions/` as source `.`. For shared Markdown targets, a section
+with `paths` goes to the nested file of the directory its patterns share, and
+Claude is forwarded where needed. A file that agents did not generate is
+taken over only with `--replace`. Use `--agent antigravity` on `instructions add`
+to install one Markdown rule per selected section in `.agents/rules/` (project)
+or `~/.gemini/config/rules/` (user). Cursor uses `~/.cursor/rules/` for user
+instructions and `.cursor/rules/` for project rules that aren't shared through
+`AGENTS.md`.
 `agents instructions init <name>` creates `.agent/instructions/<name>.md`, and
 `agents instructions export` maps locked targets to their sections.
 
@@ -160,9 +176,10 @@ producer document and applies its canonical intent only with `--apply`.
 discovers its tools. Runtime bindings use repeated `--binding NAME=ENV_VAR`
 mappings on apply or test commands. Values are read only when Core requests that
 symbolic binding and are not included in reports. `plugins list` compares
-declared `kind: hostPlugin` entries against observed Codex, Claude Code, and
-Antigravity plugin state without running host commands; `plugins sync` previews
-reconciliation and applies changes only with `--apply`. See the [CLI reference](Documentation/Reference/CLI.md)
+declared `kind: hostPlugin` entries against observed Codex, Claude Code,
+Antigravity, and Cursor plugin state without running host commands.
+`plugins sync` previews installs, refreshes, and enablement changes and applies
+them only with `--apply`. See the [CLI reference](Documentation/Reference/CLI.md)
 for supported profiles, selection options and report schemas.
 
 ## Requirements
@@ -215,9 +232,9 @@ the package manifest:
 
 ```sh
 swift package resolve
-swift package edit core --path /path/to/core-worktree
+swift package edit agents-core --path /path/to/agents-core-worktree
 # Run the isolated test command above.
-swift package unedit core
+swift package unedit agents-core
 ```
 
 Keep the local edit inside your authorized development scope. Follow the
