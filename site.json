@@ -29,7 +29,7 @@
       "paths": ["README.md"]
     },
     "core": {
-      "repository": "agents-tools/core",
+      "repository": "agents-tools/agents-core",
       "paths": [".github/assets/logo/logo.svg", "LICENSE"]
     }
   }

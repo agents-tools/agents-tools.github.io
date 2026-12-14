@@ -3,28 +3,28 @@
   "files": [
     {
       "repository": "agents-tools/.github",
-      "revision": "b315b0869169645be1d62ac74e1bf3d111d0b500",
+      "revision": "be1dd946eafc58ffce4c5ce0809c17cc8479fc29",
       "path": "profile/catalog.json",
       "file": "sources/standard/profile/catalog.json",
-      "sha256": "7835a660ee898c12d4109a93e5397b88a996273a3cd2f5618a9d6dbcb424bc64"
+      "sha256": "e25a76fc1f4ea424dc643d2f0762011a70b7f1171a5bd8f90546f231998df312"
     },
     {
       "repository": "agents-tools/.github",
-      "revision": "b315b0869169645be1d62ac74e1bf3d111d0b500",
+      "revision": "be1dd946eafc58ffce4c5ce0809c17cc8479fc29",
       "path": "profile/assets/icon.png",
       "file": "sources/standard/profile/assets/icon.png",
       "sha256": "58981839dd6ad3f2c1f5ed4273a64563d95f29925b210c338e76216238a73825"
     },
     {
       "repository": "agents-tools/.github",
-      "revision": "b315b0869169645be1d62ac74e1bf3d111d0b500",
+      "revision": "be1dd946eafc58ffce4c5ce0809c17cc8479fc29",
       "path": ".github/design/fonts/GoogleSansCode[MONO,wght].ttf",
       "file": "sources/standard/.github/design/fonts/GoogleSansCode[MONO,wght].ttf",
       "sha256": "74642762fae66d5883077794a763e1086394b8cb72f2623e456e06359dc5c64b"
     },
     {
       "repository": "agents-tools/.github",
-      "revision": "b315b0869169645be1d62ac74e1bf3d111d0b500",
+      "revision": "be1dd946eafc58ffce4c5ce0809c17cc8479fc29",
       "path": ".github/design/fonts/GoogleSansCode[MONO,wght].ttf",
       "file": "sources/standard/.github/design/fonts/GoogleSansCode[MONO,wght].woff2",
       "sha256": "ed98cac89efbca1e09b896baf1a48dd95f9feacfa7118d59efa1ad2ab692b924",
@@ -32,7 +32,7 @@
     },
     {
       "repository": "agents-tools/.github",
-      "revision": "b315b0869169645be1d62ac74e1bf3d111d0b500",
+      "revision": "be1dd946eafc58ffce4c5ce0809c17cc8479fc29",
       "path": ".github/design/fonts/OFL.txt",
       "file": "sources/standard/.github/design/fonts/OFL.txt",
       "sha256": "58d145732eea7ee61940a7eccecad160772b8621171b69b62183a5c7eb967740",
@@ -41,77 +41,77 @@
     },
     {
       "repository": "agents-tools/.github",
-      "revision": "b315b0869169645be1d62ac74e1bf3d111d0b500",
+      "revision": "be1dd946eafc58ffce4c5ce0809c17cc8479fc29",
       "path": "LICENSE",
       "file": "sources/standard/LICENSE",
       "sha256": "e5161d00bc83bb836971bd3db25271351663b8aa8928eb1b15b58f3c47ccdbeb"
     },
     {
       "repository": "agents-tools/cli",
-      "revision": "b4817a8318172e3d825b23e565dcd98fc1f6dd9b",
+      "revision": "03676e31f0504c5fdd057cfb8cf3a56b77c595aa",
       "path": "README.md",
       "file": "sources/cli/README.md",
-      "sha256": "ae36b5ae40924fa26a72d6a7e60e509d22eac73b8e1fbaef35cd3a74d47dde19"
+      "sha256": "697f94a2f0a98189688de42ab620490a8d1e9a5289140a40c19cf92b9360fba5"
     },
     {
       "repository": "agents-tools/cli",
-      "revision": "b4817a8318172e3d825b23e565dcd98fc1f6dd9b",
+      "revision": "03676e31f0504c5fdd057cfb8cf3a56b77c595aa",
       "path": "Documentation/Reference/CLI.md",
       "file": "sources/cli/Documentation/Reference/CLI.md",
-      "sha256": "c3f1a2199a4866a99815a9b2cb276f841e18364f1bab4360e9574d13f0b0a6fd"
+      "sha256": "b76da990f30f8f2daa80ddb4dbcf3a11124e6c0e201e0491829fe557a5056651"
     },
     {
       "repository": "agents-tools/cli",
-      "revision": "b4817a8318172e3d825b23e565dcd98fc1f6dd9b",
+      "revision": "03676e31f0504c5fdd057cfb8cf3a56b77c595aa",
       "path": ".github/assets/terminal/terminal-light.svg",
       "file": "sources/cli/.github/assets/terminal/terminal-light.svg",
       "sha256": "206dc1f2f9e59f0de9f4f064977c3532956798ca81ce92707d1d5d42a1a738d1"
     },
     {
       "repository": "agents-tools/cli",
-      "revision": "b4817a8318172e3d825b23e565dcd98fc1f6dd9b",
+      "revision": "03676e31f0504c5fdd057cfb8cf3a56b77c595aa",
       "path": ".github/assets/terminal/terminal-dark.svg",
       "file": "sources/cli/.github/assets/terminal/terminal-dark.svg",
       "sha256": "94a73d605952fa9fa74499baa9a670feb0daec8b2f36512e2e1374ddbc75a232"
     },
     {
       "repository": "agents-tools/cli",
-      "revision": "b4817a8318172e3d825b23e565dcd98fc1f6dd9b",
+      "revision": "03676e31f0504c5fdd057cfb8cf3a56b77c595aa",
       "path": ".github/assets/logo/logo.png",
       "file": "sources/cli/.github/assets/logo/logo.png",
       "sha256": "58981839dd6ad3f2c1f5ed4273a64563d95f29925b210c338e76216238a73825"
     },
     {
       "repository": "agents-tools/cli",
-      "revision": "b4817a8318172e3d825b23e565dcd98fc1f6dd9b",
+      "revision": "03676e31f0504c5fdd057cfb8cf3a56b77c595aa",
       "path": ".github/assets/social-preview/social-preview.png",
       "file": "sources/cli/.github/assets/social-preview/social-preview.png",
       "sha256": "0070922e172068512e7c517a61fd0592110a9c786529fa66233502641ae260af"
     },
     {
       "repository": "agents-tools/cli",
-      "revision": "b4817a8318172e3d825b23e565dcd98fc1f6dd9b",
+      "revision": "03676e31f0504c5fdd057cfb8cf3a56b77c595aa",
       "path": "LICENSE",
       "file": "sources/cli/LICENSE",
       "sha256": "e5161d00bc83bb836971bd3db25271351663b8aa8928eb1b15b58f3c47ccdbeb"
     },
     {
       "repository": "agents-tools/app",
-      "revision": "2fd8a614ef5437947f5c8257061b9ff6e10af477",
+      "revision": "1721ba00b4f22e834d5f790a3c6df8d5c672427d",
       "path": "README.md",
       "file": "sources/app/README.md",
-      "sha256": "520f0290b416596c0c63d70afcacb787df146fda686e88b84ff66108b815409a"
+      "sha256": "5686ec342aeec7869ff5541ab29ec00f888b639b2012631584ebae4962f2a2fc"
     },
     {
-      "repository": "agents-tools/core",
-      "revision": "5869c1769841140a6dc1d1253fd52282d39d886f",
+      "repository": "agents-tools/agents-core",
+      "revision": "ba0dd6d53a7752d72847d826b36d49a57fefbd13",
       "path": ".github/assets/logo/logo.svg",
       "file": "sources/core/.github/assets/logo/logo.svg",
       "sha256": "9a1d4bed3e5e0a27b047ad7f4a61dd54436581c23014ff76e79acdd6dd93749e"
     },
     {
-      "repository": "agents-tools/core",
-      "revision": "5869c1769841140a6dc1d1253fd52282d39d886f",
+      "repository": "agents-tools/agents-core",
+      "revision": "ba0dd6d53a7752d72847d826b36d49a57fefbd13",
       "path": "LICENSE",
       "file": "sources/core/LICENSE",
       "sha256": "9ae2a33a73825aa7432d20210f675857c47987e6af792f9fc628797b8401f737"
