@@ -72,12 +72,15 @@ export async function checkSources() {
   return manifest;
 }
 
+const GITHUB_API_URL = (process.env.GITHUB_API_URL ?? "https://api.github.com").replace(/\/+$/, "");
+
 async function github(path, accept = "application/vnd.github+json") {
-  const response = await fetch(`https://api.github.com/repos/${path}`, {
+  const token = process.env.GH_ENTERPRISE_TOKEN || process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
+  const response = await fetch(`${GITHUB_API_URL}/repos/${path}`, {
     headers: {
       Accept: accept,
       "User-Agent": `${site.name}-website-sources`,
-      ...(process.env.GH_TOKEN ? { Authorization: `Bearer ${process.env.GH_TOKEN}` } : {}),
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
     signal: AbortSignal.timeout(30_000),
   });

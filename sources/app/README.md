@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://github.com/agents-tools/app">
-    <img src="https://raw.githubusercontent.com/agents-tools/.github/fc8a2fc1b9d5dcea39788d0c70cd35dded2673ea/profile/assets/icon.png" width="160" alt="agents organization mark">
+    <img src="https://raw.githubusercontent.com/agents-tools/.github/HEAD/profile/assets/icon.png" width="160" alt="agents organization mark">
   </a>
 </p>
 
@@ -11,20 +11,22 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/agents-tools/app/actions/workflows/check.yml"><img src="https://github.com/agents-tools/app/actions/workflows/check.yml/badge.svg?branch=master" alt="Check"></a> ·
-  <a href="https://github.com/agents-tools/app/releases/latest">Latest release</a>
+  <a href="https://github.com/agents-tools/app/releases/latest">Latest release</a> ·
+  <a href="https://agents-tools.github.io/">Website</a>
 </p>
 
 <p align="center">
   <a href="#install">Install</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#features">Features</a> ·
-  <a href="#development">Development</a>
+  <a href="#related">Related</a>
 </p>
 
 ## Install
 
 Agents App requires macOS 15 or later and supports Apple silicon and Intel Macs.
+Signed and notarized universal binaries are distributed through GitHub Releases
+and Homebrew Cask.
 
 ```sh
 brew install --cask agents-tools/tap/agents-app
@@ -32,7 +34,7 @@ brew install --cask agents-tools/tap/agents-app
 
 You can also download the notarized universal ZIP from the
 [latest GitHub release](https://github.com/agents-tools/app/releases/latest).
-Unzip it, move `Agents App.app` to Applications, and open it. The release also
+Unzip it, move `Agents App.app` to Applications, and open it. Each release also
 provides a SHA-256 checksum for the ZIP.
 
 ## Quick start
@@ -62,24 +64,17 @@ provides a SHA-256 checksum for the ZIP.
   and Gemini CLI, with optional project configuration.
 - Open **Accounts → Credentials** to save and switch desktop logins or manage
   separate CLI profiles. Switching the Mac login also affects the default CLI.
-  Claude Desktop session switching is unverified.
 - Open **Accounts → Usage** to see saved quotas and token counts offline.
   Choose **Refresh** on a CLI profile to request current observations.
 - Use optional on-device assistance on macOS 26 or later to explain selected
   skills and configuration changes, translate skill descriptions, or summarize
   updates when the system model is available.
 
-## Development
+## Related
 
-Open `Agents.xcodeproj` in Xcode 27 and select the `AgentsApp` scheme. The
-project uses Swift 6, includes app and unit-test targets, and pins
-[Agents Core](https://github.com/agents-tools/agents-core) to a full commit. That
-revision must be available for package resolution. Local Debug builds use ad
-hoc signing.
-
-- [Application behavior](Documentation/Application.md) covers data ownership,
-  action boundaries, and operation lifetime.
-- [Release procedure](Documentation/Release.md) covers signing, notarization,
-  publication, and distribution verification.
-- [Agents CLI](https://github.com/agents-tools/cli) documents the command-line
+- [Agents Core](https://github.com/agents-tools/agents-core) — open-source Swift
+  libraries powering skills, instructions, manifests, locks, and updates.
+- [Agents CLI](https://github.com/agents-tools/cli) — open-source command-line
   interface.
+- [Issue Tracker](https://github.com/agents-tools/app/issues) — report bugs or
+  request features for Agents App.
