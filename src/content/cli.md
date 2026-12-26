@@ -205,7 +205,7 @@ declarations.
 
 In a Git checkout, the effective declaration combines `facet.yaml`, matching profiles from
 `~/.config/kagome/facet.yaml` and the primary checkout's `facet.local.yaml`. See the
-[personal declaration syntax](https://github.com/kagome-sh/core/blob/master/Documentation/Reference/Manifest.md#personal-declarations).
+[personal declaration syntax](https://github.com/kagome-sh/kagome-core/blob/master/Documentation/Reference/Manifest.md#personal-declarations).
 For example, this user manifest selects a profile when a matching remote and a Swift package
 manifest are both present.
 
@@ -393,10 +393,10 @@ Claude file exists, core adds a managed import of `AGENTS.md` where needed. A lo
 resolve to a file in the project being written. User targets accept no local links.
 
 Cursor user-scope instructions write one always-on rule per selected section to
-`~/.cursor/rules/agents-*.mdc`. Cursor finds this directory by traversing project ancestors, so
-these rules apply to projects under `$HOME`. In project scope, Cursor uses shared `AGENTS.md` for
-sections also assigned to Codex, Claude Code, or OpenCode. Other Cursor sections go to
-`.cursor/rules/agents-*.mdc`. Project rules with `paths` set `alwaysApply: false` and render the
+`~/.cursor/rules/facet-*.mdc`. Cursor finds this directory by traversing project ancestors, so these
+rules apply to projects under `$HOME`. In project scope, Cursor uses shared `AGENTS.md` for sections
+also assigned to Codex, Claude Code, or OpenCode. Other Cursor sections go to
+`.cursor/rules/facet-*.mdc`. Project rules with `paths` set `alwaysApply: false` and render the
 patterns as a YAML block list under `globs:`; unscoped project rules are always on.
 
 Antigravity and `agy` read one managed Markdown file per selected section. Project rules live in
@@ -407,9 +407,8 @@ shows the shared 20,000-token budget advisory for active global and always-on ru
 `facet instruction add team review --scope user --agent antigravity` installs `review` as an
 Antigravity rule and preserves other sections' recipient assignments. In `facet.yaml`, a section's
 `condition.agents` narrows the instruction component's recipient list for that section.
-`facet install --scope user` restores the locked selections. Core migrates a Memex rule whose source
-path, revision, and bytes match. The preview reports conflicts when a rule differs or unmanaged
-content occupies the destination.
+`facet install --scope user` restores the locked selections. The preview reports conflicts when a
+rule differs or unmanaged content occupies the destination.
 
 A legacy target is generated when its first line is the notice. Edits below the notice are drift,
 which update and `install` replace. Any other file in a legacy target location, unless blank, stops

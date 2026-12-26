@@ -130,7 +130,7 @@ Facet's control plane takes its name from a crystal facet, and kago's
 execution plane draws on a woven bamboo cage. [BRAND.md](BRAND.md)
 defines the identity and product names.
 
-The `core` framework logo uses an isometric slab of three bands with the
+The `kagome-core` framework logo uses an isometric slab of three bands with the
 same star on its face. Reusable libraries use the framework icon style.
 Applications and command-line tools use the app icon style.
 
@@ -248,7 +248,7 @@ change, which renderers merge over the base.
 | Field | Source |
 | --- | --- |
 | `owner` | The organization login, `kagome-sh` |
-| `title` | The catalog entry's `title`: Facet for the `Facet.app` repository (`app`), `facet` for the CLI, and `kago`, `core`, `spec`, `github-workflows`, `homebrew-tap` and `kagome-sh.github.io` for their repositories. Use the organization `name` for `.github`. |
+| `title` | The catalog entry's `title`: Facet for the `Facet.app` repository (`app`), `facet` for the CLI, and `kago`, `kagome-core`, `spec`, `github-workflows`, `homebrew-tap` and `kagome-sh.github.io` for their repositories. Use the organization `name` for `.github`. |
 | `about` | The catalog entry's `about`, the repository's About sentence and README tagline, complete and unchanged |
 | `icon` | The catalog entry's light-page icon. The organization preview uses the Kagome mark. |
 
@@ -467,4 +467,4 @@ The website maps its roles to tokens and defines no colors or faces of its own.
 | Icon provenance and regeneration | `.github/design/icons/agents/provenance.json` |
 | Organization avatar, 1024 px | `profile/assets/avatar.png` |
 | Profile mark, 512 px | `profile/assets/icon.png` |
-| `core` framework logo | `.github/assets/logo/logo.svg` and `.github/assets/logo/logo.png` in `kagome-sh/core` |
+| `kagome-core` framework logo | `.github/assets/logo/logo.svg` and `.github/assets/logo/logo.png` in `kagome-sh/kagome-core` |

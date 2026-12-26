@@ -77,11 +77,11 @@
       "title": "Build on Kagome",
       "repositories": [
         {
-          "name": "core",
+          "name": "kagome-core",
           "outcome": "Use the Swift 6 libraries for paths, manifests, skills, instructions, updates, credentials and usage.",
           "icon": "assets/icon.png",
           "kind": "library",
-          "title": "core",
+          "title": "kagome-core",
           "about": "Shared Swift libraries for Facet and skill."
         },
         {
