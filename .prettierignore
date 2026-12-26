@@ -2,7 +2,7 @@ sources/
 dist/
 node_modules/
 .build/
-.agent/
+.agents/.facet/
 .claude/
 test-results/
 playwright-report/

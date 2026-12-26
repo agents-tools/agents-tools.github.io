@@ -1,0 +1,60 @@
+title: Facet
+executable: facet
+files:
+  team-rules/skills/pdf/SKILL.md: |
+    ---
+    name: pdf
+    description: Review PDF documents.
+    ---
+
+    Inspect page sizes, annotations, and extracted text.
+  team-rules/instructions/code-review.md: |
+    ---
+    description: Review checklist.
+    ---
+    # Code review
+
+    Check correctness.
+    Review code.
+  team-rules/instructions/commits.md: |
+    ---
+    description: Commit message rules.
+    ---
+    # Commits
+
+    Use clear messages.
+steps:
+  - run:
+      'git init --quiet --initial-branch=main && git add . && git commit --quiet -m "docs: add team
+      guidance"'
+    cwd: ~/team-rules
+    show: false
+  - run: facet skill add ~/team-rules pdf
+  - run: facet instruction add ~/team-rules code-review commits
+  - write: ~/team-rules/instructions/code-review.md
+    content: |
+      ---
+      description: Review checklist.
+      ---
+      # Code review
+
+      Check correctness.
+      Review code and tests.
+      Check edge cases.
+      Record findings.
+  - run: 'git -C ~/team-rules commit -qam "docs: review tests"'
+  - run: facet update --apply
+  - run: facet install --check
+expect:
+  - file: ~/project/AGENTS.md
+    contains: Review code and tests.
+  - file: ~/project/AGENTS.md
+    contains: Use clear messages.
+  - file: ~/project/.agents/skills/pdf/SKILL.md
+    equals: |
+      ---
+      name: pdf
+      description: Review PDF documents.
+      ---
+
+      Inspect page sizes, annotations, and extracted text.

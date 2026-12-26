@@ -2,37 +2,44 @@
   "schema": 1,
   "files": [
     {
-      "repository": "agents-tools/.github",
-      "revision": "8ec96bb15f13cd086e3eb4ffa9a1a86dcdb5bc0d",
+      "repository": "kagome-sh/.github",
+      "revision": "e2850fd5da78a4eff0c089c946996d447ffb98e8",
       "path": "profile/catalog.json",
       "file": "sources/standard/profile/catalog.json",
-      "sha256": "e25a76fc1f4ea424dc643d2f0762011a70b7f1171a5bd8f90546f231998df312"
+      "sha256": "e80257bf1875673ee416438c42a61fe2a3a5406504448c61f6df9a36f9dca470"
     },
     {
-      "repository": "agents-tools/.github",
-      "revision": "8ec96bb15f13cd086e3eb4ffa9a1a86dcdb5bc0d",
+      "repository": "kagome-sh/.github",
+      "revision": "e2850fd5da78a4eff0c089c946996d447ffb98e8",
       "path": "profile/assets/icon.png",
       "file": "sources/standard/profile/assets/icon.png",
       "sha256": "58981839dd6ad3f2c1f5ed4273a64563d95f29925b210c338e76216238a73825"
     },
     {
-      "repository": "agents-tools/.github",
-      "revision": "8ec96bb15f13cd086e3eb4ffa9a1a86dcdb5bc0d",
+      "repository": "kagome-sh/.github",
+      "revision": "e2850fd5da78a4eff0c089c946996d447ffb98e8",
+      "path": "DESIGN.md",
+      "file": "sources/standard/DESIGN.md",
+      "sha256": "581915983bde2a34860cc1685d9de6aa0774e82b83e6cdfaaf6006a8c281a492"
+    },
+    {
+      "repository": "kagome-sh/.github",
+      "revision": "e2850fd5da78a4eff0c089c946996d447ffb98e8",
       "path": ".github/design/fonts/GoogleSansCode[MONO,wght].ttf",
       "file": "sources/standard/.github/design/fonts/GoogleSansCode[MONO,wght].ttf",
       "sha256": "74642762fae66d5883077794a763e1086394b8cb72f2623e456e06359dc5c64b"
     },
     {
-      "repository": "agents-tools/.github",
-      "revision": "8ec96bb15f13cd086e3eb4ffa9a1a86dcdb5bc0d",
+      "repository": "kagome-sh/.github",
+      "revision": "e2850fd5da78a4eff0c089c946996d447ffb98e8",
       "path": ".github/design/fonts/GoogleSansCode[MONO,wght].ttf",
       "file": "sources/standard/.github/design/fonts/GoogleSansCode[MONO,wght].woff2",
       "sha256": "ed98cac89efbca1e09b896baf1a48dd95f9feacfa7118d59efa1ad2ab692b924",
       "transform": "wawoff2@2.0.1"
     },
     {
-      "repository": "agents-tools/.github",
-      "revision": "8ec96bb15f13cd086e3eb4ffa9a1a86dcdb5bc0d",
+      "repository": "kagome-sh/.github",
+      "revision": "e2850fd5da78a4eff0c089c946996d447ffb98e8",
       "path": ".github/design/fonts/OFL.txt",
       "file": "sources/standard/.github/design/fonts/OFL.txt",
       "sha256": "58d145732eea7ee61940a7eccecad160772b8621171b69b62183a5c7eb967740",
@@ -40,81 +47,102 @@
       "source_sha256": "58d145732eea7ee61940a7eccecad160772b8621171b69b62183a5c7eb967740"
     },
     {
-      "repository": "agents-tools/.github",
-      "revision": "8ec96bb15f13cd086e3eb4ffa9a1a86dcdb5bc0d",
+      "repository": "kagome-sh/.github",
+      "revision": "e2850fd5da78a4eff0c089c946996d447ffb98e8",
       "path": "LICENSE",
       "file": "sources/standard/LICENSE",
       "sha256": "e5161d00bc83bb836971bd3db25271351663b8aa8928eb1b15b58f3c47ccdbeb"
     },
     {
-      "repository": "agents-tools/cli",
-      "revision": "a4c7c6e418bd611f68968af3183c8055a1dc208a",
-      "path": "README.md",
-      "file": "sources/cli/README.md",
-      "sha256": "5a6a40e11bb84660c80ec9ffafc5b9fb1733b2b195862e0a13526a6dddc305d1"
-    },
-    {
-      "repository": "agents-tools/cli",
-      "revision": "a4c7c6e418bd611f68968af3183c8055a1dc208a",
-      "path": "Documentation/Reference/CLI.md",
-      "file": "sources/cli/Documentation/Reference/CLI.md",
-      "sha256": "63896154f095a4371c3cd9826c43e237c3a64a255f5cf1ee05b9b77fc944577f"
-    },
-    {
-      "repository": "agents-tools/cli",
-      "revision": "a4c7c6e418bd611f68968af3183c8055a1dc208a",
-      "path": ".github/assets/terminal/terminal-light.svg",
-      "file": "sources/cli/.github/assets/terminal/terminal-light.svg",
-      "sha256": "b18a2f44f031af3d4b38878f629c4e397c01388c97450bc0d28f7f186accbdfb"
-    },
-    {
-      "repository": "agents-tools/cli",
-      "revision": "a4c7c6e418bd611f68968af3183c8055a1dc208a",
-      "path": ".github/assets/terminal/terminal-dark.svg",
-      "file": "sources/cli/.github/assets/terminal/terminal-dark.svg",
-      "sha256": "c12d1cda2cc2f4c56c750dd5bf731f0751c3d067b5b6c8315294d07d0d31d3e4"
-    },
-    {
-      "repository": "agents-tools/cli",
-      "revision": "a4c7c6e418bd611f68968af3183c8055a1dc208a",
-      "path": ".github/assets/logo/logo.png",
-      "file": "sources/cli/.github/assets/logo/logo.png",
-      "sha256": "58981839dd6ad3f2c1f5ed4273a64563d95f29925b210c338e76216238a73825"
-    },
-    {
-      "repository": "agents-tools/cli",
-      "revision": "a4c7c6e418bd611f68968af3183c8055a1dc208a",
-      "path": ".github/assets/social-preview/social-preview.png",
-      "file": "sources/cli/.github/assets/social-preview/social-preview.png",
-      "sha256": "0070922e172068512e7c517a61fd0592110a9c786529fa66233502641ae260af"
-    },
-    {
-      "repository": "agents-tools/cli",
-      "revision": "a4c7c6e418bd611f68968af3183c8055a1dc208a",
+      "repository": "kagome-sh/spec",
+      "revision": "afb90c50e94e3a3e124f666a9cf6223dca8d97de",
       "path": "LICENSE",
-      "file": "sources/cli/LICENSE",
-      "sha256": "e5161d00bc83bb836971bd3db25271351663b8aa8928eb1b15b58f3c47ccdbeb"
+      "file": "sources/spec/LICENSE",
+      "sha256": "f080960fc3498b0bec12a1cf54bb513f20c6ce863d374866e9a6ccc66c9f462a"
     },
     {
-      "repository": "agents-tools/app",
-      "revision": "16dc10dc5c255d3e2f43111968b497aa4f61014b",
-      "path": "README.md",
-      "file": "sources/app/README.md",
-      "sha256": "6a20a633a4da11c15587e103a55e0ec32de007bf44854a168816882c7d696f45"
+      "repository": "kagome-sh/spec",
+      "revision": "afb90c50e94e3a3e124f666a9cf6223dca8d97de",
+      "path": "spec/v0.1/SPEC.md",
+      "file": "sources/spec/spec/v0.1/SPEC.md",
+      "sha256": "862abef12a87ff47df9d5e91288104b3f75e579bb85c61474800ee789e4bca02"
     },
     {
-      "repository": "agents-tools/agents-core",
-      "revision": "4004c41685e9c4a22012babc3e90b2b474c72bf7",
-      "path": ".github/assets/logo/logo.svg",
-      "file": "sources/core/.github/assets/logo/logo.svg",
-      "sha256": "9a1d4bed3e5e0a27b047ad7f4a61dd54436581c23014ff76e79acdd6dd93749e"
+      "repository": "kagome-sh/spec",
+      "revision": "afb90c50e94e3a3e124f666a9cf6223dca8d97de",
+      "path": "spec/v0.1/profiles/antigravity.json",
+      "file": "sources/spec/spec/v0.1/profiles/antigravity.json",
+      "sha256": "dcfbcc7176c0dbdb0cfe090b695a63b0a117cf87baa616b4a50de0e9cecc4fbf"
     },
     {
-      "repository": "agents-tools/agents-core",
-      "revision": "4004c41685e9c4a22012babc3e90b2b474c72bf7",
-      "path": "LICENSE",
-      "file": "sources/core/LICENSE",
-      "sha256": "9ae2a33a73825aa7432d20210f675857c47987e6af792f9fc628797b8401f737"
+      "repository": "kagome-sh/spec",
+      "revision": "afb90c50e94e3a3e124f666a9cf6223dca8d97de",
+      "path": "spec/v0.1/profiles/claude-code.json",
+      "file": "sources/spec/spec/v0.1/profiles/claude-code.json",
+      "sha256": "2084f108fd0c9a275fbde231b04ce895e33db35a0d40ce078ced4882c1fd67aa"
+    },
+    {
+      "repository": "kagome-sh/spec",
+      "revision": "afb90c50e94e3a3e124f666a9cf6223dca8d97de",
+      "path": "spec/v0.1/profiles/codex.json",
+      "file": "sources/spec/spec/v0.1/profiles/codex.json",
+      "sha256": "3db458f0a272a192b49e1b87245b788b34e468e08362701bbbc73a52575c9a6b"
+    },
+    {
+      "repository": "kagome-sh/spec",
+      "revision": "afb90c50e94e3a3e124f666a9cf6223dca8d97de",
+      "path": "spec/v0.1/profiles/cursor.json",
+      "file": "sources/spec/spec/v0.1/profiles/cursor.json",
+      "sha256": "78c1897066a33984402f314528bc2ecaad962b35b92ec5556c24c4dd2f85a186"
+    },
+    {
+      "repository": "kagome-sh/spec",
+      "revision": "afb90c50e94e3a3e124f666a9cf6223dca8d97de",
+      "path": "spec/v0.1/profiles/gemini-cli.json",
+      "file": "sources/spec/spec/v0.1/profiles/gemini-cli.json",
+      "sha256": "6c0fb2f0ee58a2c1b99a589909e22c886ae31ea0d1f91c001ff83cef44246f91"
+    },
+    {
+      "repository": "kagome-sh/spec",
+      "revision": "afb90c50e94e3a3e124f666a9cf6223dca8d97de",
+      "path": "spec/v0.1/profiles/opencode.json",
+      "file": "sources/spec/spec/v0.1/profiles/opencode.json",
+      "sha256": "2d9b78b4110c5c13753a466d8eaef9215af7f27c6fea6f67170f84fc24dde7ff"
+    },
+    {
+      "repository": "kagome-sh/spec",
+      "revision": "afb90c50e94e3a3e124f666a9cf6223dca8d97de",
+      "path": "spec/v0.1/schemas/agent-profile.schema.json",
+      "file": "sources/spec/spec/v0.1/schemas/agent-profile.schema.json",
+      "sha256": "916b4015a4e8c59f51aebab8da389a72e000a2eca673068511df97bec6538252"
+    },
+    {
+      "repository": "kagome-sh/spec",
+      "revision": "afb90c50e94e3a3e124f666a9cf6223dca8d97de",
+      "path": "spec/v0.1/schemas/lockfile.schema.json",
+      "file": "sources/spec/spec/v0.1/schemas/lockfile.schema.json",
+      "sha256": "0d2b0aeb6f16c7749194b615a4e595c08ffb8b9d0e10c33b529a55e3cebdbc9c"
+    },
+    {
+      "repository": "kagome-sh/spec",
+      "revision": "afb90c50e94e3a3e124f666a9cf6223dca8d97de",
+      "path": "spec/v0.1/schemas/manifest.schema.json",
+      "file": "sources/spec/spec/v0.1/schemas/manifest.schema.json",
+      "sha256": "0499894d4f183ee5662bed1232d83466205ef34e94766a0974cfe19de2d3770d"
+    },
+    {
+      "repository": "kagome-sh/spec",
+      "revision": "afb90c50e94e3a3e124f666a9cf6223dca8d97de",
+      "path": "spec/v0.1/schemas/policy.schema.json",
+      "file": "sources/spec/spec/v0.1/schemas/policy.schema.json",
+      "sha256": "fd092044f4a42951874cf502f251fd8543111561d5812291884540fb7bdc5a43"
+    },
+    {
+      "repository": "kagome-sh/spec",
+      "revision": "afb90c50e94e3a3e124f666a9cf6223dca8d97de",
+      "path": "spec/v0.1/schemas/well-known-index.schema.json",
+      "file": "sources/spec/spec/v0.1/schemas/well-known-index.schema.json",
+      "sha256": "78f6416d1910145b03a8af5c891136446bc4751bf0f1346c93efa85a0a038c06"
     }
   ]
 }

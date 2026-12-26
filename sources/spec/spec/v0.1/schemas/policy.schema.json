@@ -1,0 +1,810 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kagome-sh.github.io/spec/v0.1/schemas/policy.schema.json",
+  "title": "Facet organization policy",
+  "description": "Organization policy for sources, toolchains, and deployment in project or user policy.yaml.",
+  "type": "object",
+  "properties": {
+    "name": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[^\\u0000-\\u001f\\u007f]+$(?![\\s\\S])",
+          "maxLength": 4096
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "version": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[^\\u0000-\\u001f\\u007f]+$(?![\\s\\S])",
+          "maxLength": 4096
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "extends": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[^\\u0000-\\u001f\\u007f]+$(?![\\s\\S])",
+          "maxLength": 4096
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "enforcement": {
+      "enum": [
+        "off",
+        "warn",
+        "block"
+      ]
+    },
+    "fetch_failure": {
+      "enum": [
+        "warn",
+        "block"
+      ]
+    },
+    "cache": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "ttl": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sources": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "allow": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[^\\u0000-\\u001f\\u007f]+$(?![\\s\\S])",
+                    "maxLength": 4096
+                  },
+                  "maxItems": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "deny": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[^\\u0000-\\u001f\\u007f]+$(?![\\s\\S])",
+                    "maxLength": 4096
+                  },
+                  "maxItems": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "dependencies": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "allow": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[^\\u0000-\\u001f\\u007f]+$(?![\\s\\S])",
+                    "maxLength": 4096
+                  },
+                  "maxItems": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "deny": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[^\\u0000-\\u001f\\u007f]+$(?![\\s\\S])",
+                    "maxLength": 4096
+                  },
+                  "maxItems": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "require": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[^*?\\[\\]\\u0000-\\u001f\\u007f]*/[^*?\\[\\]\\u0000-\\u001f\\u007f]*$(?![\\s\\S])",
+                        "maxLength": 4096
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "identity": {
+                            "type": "string",
+                            "pattern": "^[^*?\\[\\]\\u0000-\\u001f\\u007f]*/[^*?\\[\\]\\u0000-\\u001f\\u007f]*$(?![\\s\\S])",
+                            "maxLength": 4096
+                          },
+                          "exact": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "pattern": "^[^\\u0000-\\u001f\\u007f]+$(?![\\s\\S])",
+                                "maxLength": 4096
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "from": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "pattern": "^[^\\u0000-\\u001f\\u007f]+$(?![\\s\\S])",
+                                "maxLength": 4096
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "upToNextMinor": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "pattern": "^[^\\u0000-\\u001f\\u007f]+$(?![\\s\\S])",
+                                "maxLength": 4096
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "to": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "pattern": "^[^\\u0000-\\u001f\\u007f]+$(?![\\s\\S])",
+                                "maxLength": 4096
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false,
+                        "required": [
+                          "identity"
+                        ],
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "exact": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "exact"
+                              ],
+                              "type": "object"
+                            },
+                            "then": {
+                              "properties": {
+                                "from": {
+                                  "type": "null"
+                                },
+                                "upToNextMinor": {
+                                  "type": "null"
+                                },
+                                "to": {
+                                  "type": "null"
+                                }
+                              },
+                              "type": "object"
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "upToNextMinor": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "upToNextMinor"
+                              ],
+                              "type": "object"
+                            },
+                            "then": {
+                              "properties": {
+                                "from": {
+                                  "type": "null"
+                                },
+                                "to": {
+                                  "type": "null"
+                                }
+                              },
+                              "type": "object"
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "to": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "to"
+                              ],
+                              "type": "object"
+                            },
+                            "then": {
+                              "properties": {
+                                "from": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "from"
+                              ],
+                              "type": "object"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "maxItems": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "require_resolution": {
+              "enum": [
+                "project-wins",
+                "policy-wins",
+                "block"
+              ]
+            },
+            "max_depth": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "require_pinned_constraint": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "marketplace": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "allow": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[^\\u0000-\\u001f\\u007f]+$(?![\\s\\S])",
+                    "maxLength": 4096
+                  },
+                  "maxItems": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "mcp": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "allow": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[^\\u0000-\\u001f\\u007f]+$(?![\\s\\S])",
+                    "maxLength": 4096
+                  },
+                  "maxItems": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "deny": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[^\\u0000-\\u001f\\u007f]+$(?![\\s\\S])",
+                    "maxLength": 4096
+                  },
+                  "maxItems": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "require": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[^*?\\[\\]\\u0000-\\u001f\\u007f]+$(?![\\s\\S])",
+                    "maxLength": 4096
+                  },
+                  "maxItems": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "transport": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "allow": {
+                      "anyOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "enum": [
+                              "stdio",
+                              "sse",
+                              "streamable-http",
+                              "http"
+                            ]
+                          },
+                          "maxItems": 256
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "self_defined": {
+              "enum": [
+                "allow",
+                "warn",
+                "deny"
+              ]
+            },
+            "trust_transitive": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "executables": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "deny_all": {
+              "type": "boolean"
+            },
+            "deny": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[^\\u0000-\\u001f\\u007f]+$(?![\\s\\S])",
+                    "maxLength": 4096
+                  },
+                  "maxItems": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "require": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[^*?\\[\\]\\u0000-\\u001f\\u007f]+$(?![\\s\\S])",
+                    "maxLength": 4096
+                  },
+                  "maxItems": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "recommend": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[^*?\\[\\]\\u0000-\\u001f\\u007f]+$(?![\\s\\S])",
+                    "maxLength": 4096
+                  },
+                  "maxItems": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "enforce": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[^*?\\[\\]\\u0000-\\u001f\\u007f]+$(?![\\s\\S])",
+                    "maxLength": 4096
+                  },
+                  "maxItems": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "manifest": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "required_fields": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[^*?\\[\\]\\u0000-\\u001f\\u007f]+$(?![\\s\\S])",
+                    "maxLength": 4096
+                  },
+                  "maxItems": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "require_explicit_includes": {
+              "type": "boolean"
+            },
+            "content_types": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "allow": {
+                      "anyOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "pattern": "^[^\\u0000-\\u001f\\u007f]+$(?![\\s\\S])",
+                            "maxLength": 4096
+                          },
+                          "maxItems": 256
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "scripts": {
+              "enum": [
+                "allow",
+                "deny"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "security": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "integrity": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "require_hashes": {
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "audit": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "fail_on_drift": {
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "unmanaged_files": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "ignore",
+                "warn",
+                "deny"
+              ]
+            },
+            "directories": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "allOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^(?:\\.|(?!(?:/|~))(?:(?!\\.{1,2}(?:/|$))[^/\\\\\\u0000]+/)*(?!\\.{1,2}$)[^/\\\\\\u0000]+)$(?![\\s\\S])"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^[^*?\\[\\]\\u0000-\\u001f\\u007f]+$(?![\\s\\S])",
+                        "maxLength": 4096
+                      }
+                    ],
+                    "not": {
+                      "const": "."
+                    }
+                  },
+                  "maxItems": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "exclude": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[^\\u0000-\\u001f\\u007f]+$(?![\\s\\S])",
+                    "maxLength": 4096
+                  },
+                  "maxItems": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "toolchains": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "enable_backends": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "brew",
+                      "npm",
+                      "cargo",
+                      "go",
+                      "github-release",
+                      "external"
+                    ]
+                  },
+                  "uniqueItems": true
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "allow": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[^\\u0000-\\u001f\\u007f]+$(?![\\s\\S])",
+                    "maxLength": 4096
+                  },
+                  "maxItems": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "deny": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[^\\u0000-\\u001f\\u007f]+$(?![\\s\\S])",
+                    "maxLength": 4096
+                  },
+                  "maxItems": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "require": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+                  },
+                  "maxItems": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "require_pinned_version": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,6 +1,5 @@
 import MarkdownIt from "markdown-it";
 import GithubSlugger from "github-slugger";
-import { site } from "./site.mjs";
 
 export const markdown = new MarkdownIt({ html: false });
 export const escape = markdown.utils.escapeHtml;
@@ -23,12 +22,11 @@ export function section(source, title, { heading = null } = {}) {
 
 export function rewriteLink(href, { repository, revision, path, anchors }) {
   if (/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(href)) return href;
-  if (href.startsWith("#") && anchors.has(decodeURIComponent(href.slice(1)))) return href;
+  if (!repository || (href.startsWith("#") && anchors.has(decodeURIComponent(href.slice(1)))))
+    return href;
   const base = new URL(`https://source.invalid/${path}`);
   const target = new URL(href, base);
   const sourcePath = target.pathname.slice(1);
-  if (repository === site.sources.cli.repository && sourcePath === "Documentation/Reference/CLI.md")
-    return `/docs/cli/${target.search}${target.hash}`;
   return `https://github.com/${repository}/blob/${revision}/${sourcePath}${target.search}${target.hash}`;
 }
 

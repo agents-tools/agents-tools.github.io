@@ -1,0 +1,201 @@
+{
+  "$schema": "https://kagome-sh.github.io/spec/v0.1/schemas/agent-profile.schema.json",
+  "id": "gemini-cli",
+  "name": "Gemini CLI",
+  "commands": [
+    {
+      "name": "gemini",
+      "role": "agentCLI",
+      "versionEvidence": "unknown"
+    }
+  ],
+  "skills": {
+    "project": {
+      "install": {
+        "path": ".agents/skills"
+      },
+      "scan": [
+        {
+          "path": ".agents/skills"
+        },
+        {
+          "path": ".gemini/skills"
+        }
+      ]
+    },
+    "user": {
+      "install": {
+        "path": "~/.gemini/skills"
+      },
+      "scan": [
+        {
+          "path": "~/.gemini/skills"
+        },
+        {
+          "path": "~/.agents/skills"
+        }
+      ]
+    }
+  },
+  "instructions": {
+    "project": [
+      {
+        "location": {
+          "path": "GEMINI.md"
+        },
+        "role": "fixed",
+        "documentFormat": "markdown"
+      }
+    ],
+    "user": [
+      {
+        "location": {
+          "path": "~/.gemini/GEMINI.md"
+        },
+        "role": "fixed",
+        "documentFormat": "markdown"
+      }
+    ]
+  },
+  "mcp": {
+    "surfaces": [
+      "geminiCLI"
+    ],
+    "loweringFormat": "agents/gemini-mcp",
+    "evidence": {
+      "revision": "5a5c7180ff3f0a02511f54b54db7f228d4982a30",
+      "sources": [
+        "packages/core/src/config/config.ts",
+        "packages/cli/src/config/settings.ts",
+        "packages/cli/src/utils/envVarResolver.ts"
+      ]
+    },
+    "targets": [
+      {
+        "route": "gemini.mcp.project",
+        "scope": "project",
+        "location": {
+          "path": ".gemini/settings.json"
+        },
+        "documentFormat": "jsonc",
+        "serverKeyPath": [
+          "mcpServers"
+        ]
+      },
+      {
+        "route": "gemini.mcp.user",
+        "scope": "user",
+        "location": {
+          "path": "~/.gemini/settings.json",
+          "overrides": [
+            {
+              "environment": "GEMINI_CLI_HOME",
+              "path": "$GEMINI_CLI_HOME/.gemini/settings.json"
+            }
+          ]
+        },
+        "documentFormat": "jsonc",
+        "serverKeyPath": [
+          "mcpServers"
+        ]
+      }
+    ]
+  },
+  "nativeComponents": {
+    "loweringFormat": "agents/gemini-components",
+    "evidence": {
+      "revision": "5a5c7180ff3f0a02511f54b54db7f228d4982a30",
+      "sources": [
+        "docs/cli/custom-commands.md",
+        "packages/core/src/agents/agentLoader.ts",
+        "docs/hooks/reference.md",
+        "packages/core/src/hooks/hookRunner.ts",
+        "packages/cli/src/config/settings.ts",
+        "packages/cli/src/utils/envVarResolver.ts",
+        "docs/cli/gemini-ignore.md",
+        "packages/cli/src/config/extension-manager.ts"
+      ]
+    },
+    "capabilities": [
+      {
+        "surface": "geminiCLI",
+        "scopes": [
+          "project",
+          "user"
+        ],
+        "kinds": [
+          "command",
+          "subagent",
+          "hook"
+        ]
+      },
+      {
+        "surface": "geminiCLI",
+        "scopes": [
+          "project"
+        ],
+        "kinds": [
+          "ignore"
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "GEMINI_CLI_HOME applies to registered native configuration routes. Core derives its user skill and instruction locations from HOME.",
+    "User host-mode bundles are published as extension directories under ~/.gemini/extensions/."
+  ],
+  "nativeLocations": [
+    {
+      "route": "geminiCommand.project",
+      "scope": "project",
+      "location": {
+        "path": ".gemini/commands"
+      },
+      "documentFormat": "toml"
+    },
+    {
+      "route": "geminiCommand.user",
+      "scope": "user",
+      "location": {
+        "path": "~/.gemini/commands",
+        "overrides": [
+          {
+            "environment": "GEMINI_CLI_HOME",
+            "path": "$GEMINI_CLI_HOME/.gemini/commands"
+          }
+        ]
+      },
+      "documentFormat": "toml"
+    },
+    {
+      "route": "geminiAgent.project",
+      "scope": "project",
+      "location": {
+        "path": ".gemini/agents"
+      },
+      "documentFormat": "markdown"
+    },
+    {
+      "route": "geminiAgent.user",
+      "scope": "user",
+      "location": {
+        "path": "~/.gemini/agents",
+        "overrides": [
+          {
+            "environment": "GEMINI_CLI_HOME",
+            "path": "$GEMINI_CLI_HOME/.gemini/agents"
+          }
+        ]
+      },
+      "documentFormat": "markdown"
+    },
+    {
+      "route": "gemini.ignore.project",
+      "scope": "project",
+      "location": {
+        "path": ".geminiignore"
+      },
+      "documentFormat": "text"
+    }
+  ]
+}

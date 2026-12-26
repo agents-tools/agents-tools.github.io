@@ -1,0 +1,271 @@
+{
+  "$schema": "https://kagome-sh.github.io/spec/v0.1/schemas/agent-profile.schema.json",
+  "id": "claude-code",
+  "name": "Claude Code",
+  "commands": [
+    {
+      "name": "claude",
+      "role": "agentCLI",
+      "versionEvidence": "unknown"
+    }
+  ],
+  "skills": {
+    "project": {
+      "install": {
+        "path": ".claude/skills"
+      },
+      "scan": [
+        {
+          "path": ".claude/skills"
+        }
+      ]
+    },
+    "user": {
+      "install": {
+        "path": "~/.claude/skills",
+        "overrides": [
+          {
+            "environment": "CLAUDE_CONFIG_DIR",
+            "path": "$CLAUDE_CONFIG_DIR/skills"
+          }
+        ]
+      },
+      "scan": [
+        {
+          "path": "~/.claude/skills",
+          "overrides": [
+            {
+              "environment": "CLAUDE_CONFIG_DIR",
+              "path": "$CLAUDE_CONFIG_DIR/skills"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "instructions": {
+    "project": [
+      {
+        "location": {
+          "path": "AGENTS.md"
+        },
+        "role": "fixed",
+        "documentFormat": "markdown"
+      },
+      {
+        "location": {
+          "path": "CLAUDE.md"
+        },
+        "role": "forwarding-candidate",
+        "documentFormat": "markdown",
+        "loweringFormat": "agents/claude-import"
+      },
+      {
+        "location": {
+          "path": ".claude/CLAUDE.md"
+        },
+        "role": "forwarding-candidate",
+        "documentFormat": "markdown",
+        "loweringFormat": "agents/claude-import"
+      },
+      {
+        "location": {
+          "path": "CLAUDE.local.md"
+        },
+        "role": "forwarding-candidate",
+        "documentFormat": "markdown",
+        "loweringFormat": "agents/claude-import"
+      }
+    ],
+    "user": [
+      {
+        "location": {
+          "path": "~/.claude/CLAUDE.md",
+          "overrides": [
+            {
+              "environment": "CLAUDE_CONFIG_DIR",
+              "path": "$CLAUDE_CONFIG_DIR/CLAUDE.md"
+            }
+          ]
+        },
+        "role": "fixed",
+        "documentFormat": "markdown"
+      }
+    ]
+  },
+  "mcp": {
+    "surfaces": [
+      "claudeCode"
+    ],
+    "loweringFormat": "agents/claude-mcp",
+    "evidence": {
+      "revision": "installed:2.1.309",
+      "sources": [
+        "claude-mcp-routes.json",
+        "https://code.claude.com/docs/en/mcp"
+      ]
+    },
+    "targets": [
+      {
+        "route": "claude.mcp.project",
+        "scope": "project",
+        "location": {
+          "path": ".mcp.json"
+        },
+        "documentFormat": "json",
+        "serverKeyPath": [
+          "mcpServers"
+        ]
+      },
+      {
+        "route": "claude.mcp.local",
+        "scope": "local",
+        "location": {
+          "path": "~/.claude.json",
+          "overrides": [
+            {
+              "environment": "CLAUDE_CONFIG_DIR",
+              "path": "$CLAUDE_CONFIG_DIR/.claude.json"
+            }
+          ]
+        },
+        "documentFormat": "json",
+        "serverKeyPath": [
+          "projects",
+          "<native-project-key>",
+          "mcpServers"
+        ]
+      },
+      {
+        "route": "claude.mcp.user",
+        "scope": "user",
+        "location": {
+          "path": "~/.claude.json",
+          "overrides": [
+            {
+              "environment": "CLAUDE_CONFIG_DIR",
+              "path": "$CLAUDE_CONFIG_DIR/.claude.json"
+            }
+          ]
+        },
+        "documentFormat": "json",
+        "serverKeyPath": [
+          "mcpServers"
+        ]
+      }
+    ]
+  },
+  "nativeComponents": {
+    "loweringFormat": "agents/claude-components",
+    "evidence": {
+      "revision": "sha256:663204a0c4521fccc5ed534e5b81f3c084e9bd691cadf6882a2e95667519b9e0",
+      "sources": [
+        "https://code.claude.com/docs/en/skills",
+        "https://code.claude.com/docs/en/sub-agents",
+        "https://code.claude.com/docs/en/hooks",
+        "https://code.claude.com/docs/en/permissions",
+        "https://code.claude.com/docs/en/plugins/manifest-reference",
+        "https://cursor.com/docs/reference/third-party-hooks",
+        "https://cursor.com/docs/subagents",
+        "claude-plugin-discovery.json",
+        "route-evidence.md"
+      ]
+    },
+    "capabilities": [
+      {
+        "surface": "claudeCode",
+        "scopes": [
+          "project",
+          "user"
+        ],
+        "kinds": [
+          "command",
+          "subagent",
+          "hook",
+          "permissions",
+          "lspServer"
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "Core composes project instructions in AGENTS.md and selects the Claude forwarding route using project evidence.",
+    "Host-mode plugins use vendor synchronization with user, project, or local enablement."
+  ],
+  "nativeLocations": [
+    {
+      "route": "claudeCommand.project",
+      "scope": "project",
+      "location": {
+        "path": ".claude/commands"
+      },
+      "documentFormat": "markdown"
+    },
+    {
+      "route": "claudeCommand.user",
+      "scope": "user",
+      "location": {
+        "path": "~/.claude/commands",
+        "overrides": [
+          {
+            "environment": "CLAUDE_CONFIG_DIR",
+            "path": "$CLAUDE_CONFIG_DIR/commands"
+          }
+        ]
+      },
+      "documentFormat": "markdown"
+    },
+    {
+      "route": "claudeAgent.project",
+      "scope": "project",
+      "location": {
+        "path": ".claude/agents"
+      },
+      "documentFormat": "markdown"
+    },
+    {
+      "route": "claudeAgent.user",
+      "scope": "user",
+      "location": {
+        "path": "~/.claude/agents",
+        "overrides": [
+          {
+            "environment": "CLAUDE_CONFIG_DIR",
+            "path": "$CLAUDE_CONFIG_DIR/agents"
+          }
+        ]
+      },
+      "documentFormat": "markdown"
+    },
+    {
+      "route": "claude.settings.project",
+      "scope": "project",
+      "location": {
+        "path": ".claude/settings.json"
+      },
+      "documentFormat": "json"
+    },
+    {
+      "route": "claude.settings.local",
+      "scope": "local",
+      "location": {
+        "path": ".claude/settings.local.json"
+      },
+      "documentFormat": "json"
+    },
+    {
+      "route": "claude.settings.user",
+      "scope": "user",
+      "location": {
+        "path": "~/.claude/settings.json",
+        "overrides": [
+          {
+            "environment": "CLAUDE_CONFIG_DIR",
+            "path": "$CLAUDE_CONFIG_DIR/settings.json"
+          }
+        ]
+      },
+      "documentFormat": "json"
+    }
+  ]
+}

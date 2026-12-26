@@ -1,0 +1,192 @@
+{
+  "$schema": "https://kagome-sh.github.io/spec/v0.1/schemas/agent-profile.schema.json",
+  "id": "opencode",
+  "name": "OpenCode",
+  "commands": [
+    {
+      "name": "opencode",
+      "role": "agentCLI",
+      "versionEvidence": "unknown"
+    }
+  ],
+  "skills": {
+    "project": {
+      "install": {
+        "path": ".agents/skills"
+      },
+      "scan": [
+        {
+          "path": ".agents/skills"
+        }
+      ]
+    },
+    "user": {
+      "install": {
+        "path": "~/.config/opencode/skills",
+        "overrides": [
+          {
+            "environment": "XDG_CONFIG_HOME",
+            "path": "$XDG_CONFIG_HOME/opencode/skills"
+          }
+        ]
+      },
+      "scan": [
+        {
+          "path": "~/.config/opencode/skills",
+          "overrides": [
+            {
+              "environment": "XDG_CONFIG_HOME",
+              "path": "$XDG_CONFIG_HOME/opencode/skills"
+            }
+          ]
+        },
+        {
+          "path": "~/.agents/skills"
+        }
+      ]
+    }
+  },
+  "instructions": {
+    "project": [
+      {
+        "location": {
+          "path": "AGENTS.md"
+        },
+        "role": "fixed",
+        "documentFormat": "markdown"
+      }
+    ],
+    "user": [
+      {
+        "location": {
+          "path": "~/.config/opencode/AGENTS.md",
+          "overrides": [
+            {
+              "environment": "XDG_CONFIG_HOME",
+              "path": "$XDG_CONFIG_HOME/opencode/AGENTS.md"
+            }
+          ]
+        },
+        "role": "fixed",
+        "documentFormat": "markdown"
+      }
+    ]
+  },
+  "mcp": {
+    "surfaces": [
+      "openCodeCLI"
+    ],
+    "loweringFormat": "agents/opencode-mcp",
+    "evidence": {
+      "revision": "fedc6f208aa2bd54c1019227214568083f6380ad",
+      "sources": [
+        "packages/schema/src/mcp.ts",
+        "packages/schema/src/config/mcp.ts",
+        "packages/core/src/mcp/client.ts",
+        "packages/core/src/config/variable.ts"
+      ]
+    },
+    "targets": [
+      {
+        "route": "opencode.mcp.project.json",
+        "scope": "project",
+        "location": {
+          "path": "opencode.json"
+        },
+        "documentFormat": "jsonc-trailing-commas",
+        "serverKeyPath": [
+          "mcp",
+          "servers"
+        ]
+      },
+      {
+        "route": "opencode.mcp.project.jsonc",
+        "scope": "project",
+        "location": {
+          "path": "opencode.jsonc"
+        },
+        "documentFormat": "jsonc-trailing-commas",
+        "serverKeyPath": [
+          "mcp",
+          "servers"
+        ]
+      },
+      {
+        "route": "opencode.mcp.user.json",
+        "scope": "user",
+        "location": {
+          "path": "~/.config/opencode/opencode.json",
+          "overrides": [
+            {
+              "environment": "OPENCODE_CONFIG_DIR",
+              "path": "$OPENCODE_CONFIG_DIR/opencode.json"
+            },
+            {
+              "environment": "XDG_CONFIG_HOME",
+              "path": "$XDG_CONFIG_HOME/opencode/opencode.json"
+            }
+          ]
+        },
+        "documentFormat": "jsonc-trailing-commas",
+        "serverKeyPath": [
+          "mcp",
+          "servers"
+        ]
+      },
+      {
+        "route": "opencode.mcp.user.jsonc",
+        "scope": "user",
+        "location": {
+          "path": "~/.config/opencode/opencode.jsonc",
+          "overrides": [
+            {
+              "environment": "OPENCODE_CONFIG_DIR",
+              "path": "$OPENCODE_CONFIG_DIR/opencode.jsonc"
+            },
+            {
+              "environment": "XDG_CONFIG_HOME",
+              "path": "$XDG_CONFIG_HOME/opencode/opencode.jsonc"
+            }
+          ]
+        },
+        "documentFormat": "jsonc-trailing-commas",
+        "serverKeyPath": [
+          "mcp",
+          "servers"
+        ]
+      }
+    ]
+  },
+  "nativeComponents": {
+    "loweringFormat": "agents/opencode-components",
+    "evidence": {
+      "revision": "fedc6f208aa2bd54c1019227214568083f6380ad",
+      "sources": [
+        "packages/schema/src/config/command.ts",
+        "packages/schema/src/config/agent.ts",
+        "packages/core/src/config/plugin/command.ts",
+        "packages/schema/src/permission.ts",
+        "packages/core/src/permission.ts",
+        "packages/schema/src/config/lsp.ts"
+      ]
+    },
+    "capabilities": [
+      {
+        "surface": "openCodeCLI",
+        "scopes": [
+          "project",
+          "user"
+        ],
+        "kinds": [
+          "command",
+          "subagent",
+          "permissions",
+          "lspServer"
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "OPENCODE_CONFIG_DIR takes precedence over XDG_CONFIG_HOME for registered configuration routes. Core uses XDG_CONFIG_HOME for skills and instructions."
+  ]
+}

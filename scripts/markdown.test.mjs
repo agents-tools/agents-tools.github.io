@@ -1,10 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { renderMarkdown, section } from "./markdown.mjs";
-import { site } from "./site.mjs";
 
 const identity = {
-  repository: site.sources.cli.repository,
+  repository: "kagome-sh/facet",
   revision: "a".repeat(40),
   path: "README.md",
   label: "Test",
@@ -18,7 +17,7 @@ test("selects the complete Install section without treating fenced headings as s
 
 test("retains language classes and stable GitHub heading IDs including duplicates", () => {
   const { html, headings } = renderMarkdown(
-    "# CLI Reference\n## `--scope` & State\n## `--scope` & State\n```sh\nagents --help\n```",
+    "# CLI Reference\n## `--scope` & State\n## `--scope` & State\n```sh\nfacet --help\n```",
     identity,
   );
   assert.deepEqual(
@@ -34,7 +33,7 @@ test("rewrites source-relative links and out-of-excerpt anchors at the pinned re
     identity,
   );
   assert.match(html, /href="#install"/);
-  assert.match(html, /href="\/docs\/cli\/#commands"/);
+  assert.ok(html.includes(`/blob/${identity.revision}/Documentation/Reference/CLI.md#commands`));
   assert.ok(
     html.includes(
       `https://github.com/${identity.repository}/blob/${identity.revision}/README.md#requirements`,

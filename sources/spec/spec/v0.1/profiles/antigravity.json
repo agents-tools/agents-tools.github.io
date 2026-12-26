@@ -1,0 +1,156 @@
+{
+  "$schema": "https://kagome-sh.github.io/spec/v0.1/schemas/agent-profile.schema.json",
+  "id": "antigravity",
+  "name": "Antigravity",
+  "commands": [
+    {
+      "name": "agy",
+      "role": "agentCLI",
+      "versionEvidence": "unknown"
+    }
+  ],
+  "skills": {
+    "project": {
+      "install": {
+        "path": ".agents/skills"
+      },
+      "scan": [
+        {
+          "path": ".agents/skills"
+        }
+      ]
+    },
+    "user": {
+      "install": {
+        "path": "~/.gemini/config/skills"
+      },
+      "scan": [
+        {
+          "path": "~/.gemini/config/skills"
+        },
+        {
+          "path": "~/.agents/skills"
+        }
+      ]
+    }
+  },
+  "instructions": {
+    "project": [
+      {
+        "location": {
+          "path": ".agents/rules"
+        },
+        "role": "rule-directory",
+        "documentFormat": "markdown",
+        "loweringFormat": "agents/antigravity-rule"
+      }
+    ],
+    "user": [
+      {
+        "location": {
+          "path": "~/.gemini/config/rules"
+        },
+        "role": "rule-directory",
+        "documentFormat": "markdown",
+        "loweringFormat": "agents/antigravity-rule"
+      }
+    ]
+  },
+  "mcp": {
+    "surfaces": [
+      "antigravity"
+    ],
+    "loweringFormat": "agents/antigravity-mcp",
+    "evidence": {
+      "revision": "docs:2026-11-25",
+      "sources": [
+        "https://antigravity.google/docs/customization-discovery",
+        "https://antigravity.google/docs/mcp"
+      ]
+    },
+    "targets": [
+      {
+        "route": "antigravity.mcp.project",
+        "scope": "project",
+        "location": {
+          "path": ".agents/mcp_config.json"
+        },
+        "documentFormat": "json",
+        "serverKeyPath": [
+          "mcpServers"
+        ]
+      },
+      {
+        "route": "antigravity.mcp.user",
+        "scope": "user",
+        "location": {
+          "path": "~/.gemini/config/mcp_config.json"
+        },
+        "documentFormat": "json",
+        "serverKeyPath": [
+          "mcpServers"
+        ]
+      }
+    ]
+  },
+  "nativeComponents": {
+    "loweringFormat": "agents/antigravity-components",
+    "evidence": {
+      "revision": "docs:2026-11-25",
+      "sources": [
+        "https://antigravity.google/docs/customization-discovery",
+        "https://antigravity.google/docs/hooks"
+      ]
+    },
+    "capabilities": [
+      {
+        "surface": "antigravity",
+        "scopes": [
+          "project",
+          "user"
+        ],
+        "kinds": [
+          "hook"
+        ]
+      },
+      {
+        "surface": "antigravity",
+        "scopes": [
+          "project"
+        ],
+        "kinds": [
+          "plugin"
+        ]
+      }
+    ]
+  },
+  "nativeLocations": [
+    {
+      "route": "antigravity.hooks.project",
+      "scope": "project",
+      "location": {
+        "path": ".agents/hooks.json"
+      },
+      "documentFormat": "json"
+    },
+    {
+      "route": "antigravity.hooks.user",
+      "scope": "user",
+      "location": {
+        "path": "~/.gemini/config/hooks.json"
+      },
+      "documentFormat": "json"
+    },
+    {
+      "route": "antigravity.plugins.project",
+      "scope": "project",
+      "location": {
+        "path": ".agents/plugins.json"
+      },
+      "documentFormat": "json"
+    }
+  ],
+  "notes": [
+    "A project bundle uses .agents/plugins.json and either registers a live workspace path or copies an external bundle under .agents/local-plugins/. User host plugins use the vendor CLI."
+  ]
+}

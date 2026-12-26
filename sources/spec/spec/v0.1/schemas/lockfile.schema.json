@@ -1,0 +1,2787 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kagome-sh.github.io/spec/v0.1/schemas/lockfile.schema.json",
+  "title": "Facet lockfile v1",
+  "description": "Portable JSON ledger in facet.lock for resolved inputs, resources, deployments, and toolchain pins.",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "sourceUses": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sourceUse"
+      }
+    },
+    "components": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/component"
+      }
+    },
+    "occurrences": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/occurrence"
+      }
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/group"
+      }
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/resource"
+      }
+    },
+    "deployments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/deployment"
+      }
+    },
+    "lowerings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/lowering"
+      }
+    },
+    "contentObjects": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$(?![\\s\\S])",
+        "contentEncoding": "base64"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/digest"
+      }
+    },
+    "nativeAuthorities": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nativeAuthority"
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "marketplacePackages": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/marketplacePin"
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "marketplaceGraph": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/marketplaceGraph"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "pendingMarketplaceDeployment": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/pendingDeployment"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "toolchains": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/lockedToolchain"
+      },
+      "maxProperties": 10000,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "sources",
+    "sourceUses",
+    "components",
+    "occurrences",
+    "groups",
+    "resources",
+    "deployments",
+    "lowerings",
+    "contentObjects"
+  ],
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$(?![\\s\\S])"
+    },
+    "relativePath": {
+      "type": "string",
+      "pattern": "^(?:\\.|(?!(?:/|~))(?:(?!\\.{1,2}(?:/|$))[^/\\\\\\u0000]+/)*(?!\\.{1,2}$)[^/\\\\\\u0000]+)$(?![\\s\\S])"
+    },
+    "agent": {
+      "enum": [
+        "codex",
+        "claude-code",
+        "cursor",
+        "gemini-cli",
+        "opencode",
+        "antigravity"
+      ]
+    },
+    "componentKind": {
+      "enum": [
+        "skills",
+        "instructions",
+        "mcpServer",
+        "hook",
+        "subagent",
+        "command",
+        "lspServer",
+        "permissions",
+        "ignore",
+        "plugin"
+      ]
+    },
+    "requirement": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "branch": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "branch"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "revision": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "revision"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "exact": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "exact"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from": {
+              "type": "string",
+              "minLength": 1
+            },
+            "to": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "from"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "upToNextMinor": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "upToNextMinor"
+          ]
+        }
+      ]
+    },
+    "marketplaceRequirement": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "exact": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "exact"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from": {
+              "type": "string",
+              "minLength": 1
+            },
+            "to": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "from"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "upToNextMinor": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "upToNextMinor"
+          ]
+        }
+      ]
+    },
+    "location": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "registered"
+            },
+            "root": {
+              "type": "string",
+              "minLength": 1
+            },
+            "path": {
+              "$ref": "#/$defs/relativePath"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "root",
+            "path"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "authoringRelative"
+            },
+            "root": {
+              "type": "string",
+              "minLength": 1
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^(?![/~])[^/\\\\\\u0000]+(?:/[^/\\\\\\u0000]+)*$(?![\\s\\S])"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "root",
+            "path"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "absolute"
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^/[^\\\\\\u0000]*$(?![\\s\\S])"
+            },
+            "root": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "path"
+          ]
+        }
+      ]
+    },
+    "sourceArchive": {
+      "type": "object",
+      "properties": {
+        "effectiveURL": {
+          "type": "string",
+          "minLength": 1
+        },
+        "flavor": {
+          "enum": [
+            "github",
+            "gitlab",
+            "artifactory"
+          ]
+        },
+        "ref": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "commit",
+                "tag",
+                "branch"
+              ]
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "name"
+          ]
+        },
+        "treeDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "observedArchiveDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "requiredArchiveDigest": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "effectiveURL",
+        "flavor",
+        "ref",
+        "treeDigest",
+        "observedArchiveDigest"
+      ]
+    },
+    "sourceOrigin": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "git"
+            },
+            "identity": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "identity"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "http"
+            },
+            "identity": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "identity"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "local"
+            },
+            "identity": {
+              "type": "string",
+              "pattern": "^/"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "inline"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "missing"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ]
+        }
+      ]
+    },
+    "portableSource": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "git",
+            "local",
+            "well-known"
+          ]
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identity": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/$defs/sourceOrigin"
+        },
+        "packageName": {
+          "type": "string"
+        },
+        "root": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "revision"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "git",
+            "local",
+            "well-known"
+          ]
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "transport": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "location": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/location"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "container": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "namespace": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "archive": {
+          "$ref": "#/$defs/sourceArchive"
+        },
+        "bundleSources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/portableSource"
+          },
+          "minItems": 1
+        },
+        "bundlePackageName": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "revision"
+      ]
+    },
+    "sourceUse": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "root": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "requirement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/requirement"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "organizationRequirements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/requirement"
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "root"
+      ]
+    },
+    "condition": {
+      "type": "object",
+      "properties": {
+        "agents": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/agent"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scopes": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "project",
+                  "user"
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "platforms": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/platform"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "value": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "string"
+            },
+            "text": {
+              "type": "string"
+            },
+            "integer": {
+              "type": "null"
+            },
+            "boolean": {
+              "type": "null"
+            },
+            "array": {
+              "type": "null"
+            },
+            "object": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "text"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "decimal"
+            },
+            "text": {
+              "type": "string"
+            },
+            "integer": {
+              "type": "null"
+            },
+            "boolean": {
+              "type": "null"
+            },
+            "array": {
+              "type": "null"
+            },
+            "object": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "text"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "literal"
+            },
+            "text": {
+              "type": "string"
+            },
+            "integer": {
+              "type": "null"
+            },
+            "boolean": {
+              "type": "null"
+            },
+            "array": {
+              "type": "null"
+            },
+            "object": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "text"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "environment"
+            },
+            "text": {
+              "type": "string"
+            },
+            "integer": {
+              "type": "null"
+            },
+            "boolean": {
+              "type": "null"
+            },
+            "array": {
+              "type": "null"
+            },
+            "object": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "text"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "secret"
+            },
+            "text": {
+              "type": "string"
+            },
+            "integer": {
+              "type": "null"
+            },
+            "boolean": {
+              "type": "null"
+            },
+            "array": {
+              "type": "null"
+            },
+            "object": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "text"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "integer"
+            },
+            "text": {
+              "type": "null"
+            },
+            "integer": {
+              "type": "integer"
+            },
+            "boolean": {
+              "type": "null"
+            },
+            "array": {
+              "type": "null"
+            },
+            "object": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "integer"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "boolean"
+            },
+            "text": {
+              "type": "null"
+            },
+            "integer": {
+              "type": "null"
+            },
+            "boolean": {
+              "type": "boolean"
+            },
+            "array": {
+              "type": "null"
+            },
+            "object": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "boolean"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "null"
+            },
+            "text": {
+              "type": "null"
+            },
+            "integer": {
+              "type": "null"
+            },
+            "boolean": {
+              "type": "null"
+            },
+            "array": {
+              "type": "null"
+            },
+            "object": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "array"
+            },
+            "text": {
+              "type": "null"
+            },
+            "integer": {
+              "type": "null"
+            },
+            "boolean": {
+              "type": "null"
+            },
+            "array": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/value"
+              }
+            },
+            "object": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "array"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "object"
+            },
+            "text": {
+              "type": "null"
+            },
+            "integer": {
+              "type": "null"
+            },
+            "boolean": {
+              "type": "null"
+            },
+            "array": {
+              "type": "null"
+            },
+            "object": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/value"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "object"
+          ]
+        }
+      ]
+    },
+    "mcpRegistry": {
+      "type": "object",
+      "properties": {
+        "registry": {
+          "type": "string",
+          "minLength": 1
+        },
+        "server": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "origin": {
+          "type": "string",
+          "minLength": 1
+        },
+        "package": {
+          "type": "string"
+        },
+        "invocationDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "portableBindings": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "registry",
+        "server",
+        "version",
+        "origin"
+      ]
+    },
+    "component": {
+      "type": "object",
+      "properties": {
+        "declaringSource": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "root": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "kind": {
+          "$ref": "#/$defs/componentKind"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "payload": {
+          "$ref": "#/$defs/value"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "recipients": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/agent"
+          }
+        },
+        "chatGPT": {
+          "type": "boolean"
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "group": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "containerRoot": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/relativePath"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mcpRegistry": {
+          "$ref": "#/$defs/mcpRegistry"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "declaringSource",
+        "source",
+        "root",
+        "kind",
+        "name",
+        "payload",
+        "conditions",
+        "recipients",
+        "chatGPT",
+        "resources"
+      ]
+    },
+    "inputProvenance": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adapterVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pointer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "adapterVersion"
+      ]
+    },
+    "pluginMember": {
+      "type": "object",
+      "properties": {
+        "parent": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "parent",
+        "kind",
+        "name"
+      ]
+    },
+    "pluginExpansion": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "root": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "containerRoot": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "document": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "input": {
+          "$ref": "#/$defs/inputProvenance"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "root",
+        "containerRoot",
+        "document",
+        "input",
+        "children"
+      ]
+    },
+    "occurrence": {
+      "type": "object",
+      "properties": {
+        "declaringSource": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manifestPath": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "id": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "component": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "condition": {
+          "$ref": "#/$defs/condition"
+        },
+        "recipients": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/agent"
+          }
+        },
+        "consumerEditable": {
+          "type": "boolean"
+        },
+        "reference": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pluginMember": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/pluginMember"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "input": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/inputProvenance"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pluginExpansion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/pluginExpansion"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "declaringSource",
+        "manifestPath",
+        "id",
+        "component",
+        "dependencies",
+        "condition",
+        "recipients",
+        "consumerEditable"
+      ]
+    },
+    "group": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "root": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manifestHash": {
+          "$ref": "#/$defs/digest"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requirement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/requirement"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source",
+        "root",
+        "name",
+        "manifestHash",
+        "children"
+      ]
+    },
+    "entry": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "file"
+            },
+            "path": {
+              "$ref": "#/$defs/relativePath"
+            },
+            "executable": {
+              "type": "boolean"
+            },
+            "byteCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "object": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/digest"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "link": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "path",
+            "executable",
+            "byteCount"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "directory"
+            },
+            "path": {
+              "$ref": "#/$defs/relativePath"
+            },
+            "executable": {
+              "const": false
+            },
+            "object": {
+              "type": "null"
+            },
+            "link": {
+              "type": "null"
+            },
+            "byteCount": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "path",
+            "executable"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "symlink"
+            },
+            "path": {
+              "$ref": "#/$defs/relativePath"
+            },
+            "executable": {
+              "const": false
+            },
+            "link": {
+              "type": "string",
+              "pattern": "^(?!/)[^\\\\\\u0000]*$(?![\\s\\S])"
+            },
+            "object": {
+              "type": "null"
+            },
+            "byteCount": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "path",
+            "executable",
+            "link"
+          ]
+        }
+      ]
+    },
+    "artifactFile": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "digest": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "path",
+        "digest"
+      ]
+    },
+    "artifact": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "archive"
+            },
+            "url": {
+              "type": "string",
+              "minLength": 1
+            },
+            "digest": {
+              "$ref": "#/$defs/digest"
+            },
+            "files": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "url",
+            "digest"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "skill-md"
+            },
+            "url": {
+              "type": "string",
+              "minLength": 1
+            },
+            "digest": {
+              "$ref": "#/$defs/digest"
+            },
+            "files": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "url",
+            "digest"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "files"
+            },
+            "url": {
+              "type": "string",
+              "minLength": 1
+            },
+            "digest": {
+              "$ref": "#/$defs/digest"
+            },
+            "files": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/artifactFile"
+              },
+              "minItems": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "url",
+            "digest",
+            "files"
+          ]
+        }
+      ]
+    },
+    "resource": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "git",
+            "archive",
+            "artifact",
+            "embedded",
+            "liveEdit"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "hash": {
+          "$ref": "#/$defs/digest"
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/entry"
+          }
+        },
+        "support": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/entry"
+          }
+        },
+        "artifact": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/artifact"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "location": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/location"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "source",
+        "path",
+        "hash",
+        "entries",
+        "support"
+      ]
+    },
+    "deployment": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target": {
+          "$ref": "#/$defs/targetLocation"
+        },
+        "route": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owners": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "recipients": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/agent"
+          }
+        },
+        "ownership": {
+          "enum": [
+            "generated",
+            "importBlock",
+            "ownedValues"
+          ]
+        },
+        "expectedHash": {
+          "$ref": "#/$defs/digest"
+        },
+        "created": {
+          "type": "boolean"
+        },
+        "importReference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "headingOffset": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "target",
+        "route",
+        "owners",
+        "recipients",
+        "ownership",
+        "expectedHash",
+        "created"
+      ]
+    },
+    "loweringArtifact": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "file",
+            "tree",
+            "ownedValues",
+            "registration",
+            "link"
+          ]
+        },
+        "hash": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "kind",
+        "hash"
+      ]
+    },
+    "lowering": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "format": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "deployments": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "layout": {
+          "$ref": "#/$defs/value"
+        },
+        "platform": {
+          "$ref": "#/$defs/platform"
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/loweringArtifact"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "format",
+        "inputs",
+        "resources",
+        "deployments",
+        "layout",
+        "platform",
+        "artifacts"
+      ]
+    },
+    "nativeEvidence": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "semantic"
+            },
+            "format": {
+              "const": "native-array"
+            },
+            "digest": {
+              "$ref": "#/$defs/digest"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "format",
+            "digest"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "privateArray"
+            },
+            "token": {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$(?![\\s\\S])"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "token"
+          ]
+        }
+      ]
+    },
+    "nativeStep": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "key"
+            },
+            "key": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "key"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "stableID"
+            },
+            "key": {
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "key",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "position"
+            },
+            "index": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "evidence": {
+              "$ref": "#/$defs/nativeEvidence"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "index",
+            "evidence"
+          ]
+        }
+      ]
+    },
+    "nativeRegion": {
+      "type": "object",
+      "properties": {
+        "deployments": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "path": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nativeStep"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "deployments",
+        "path"
+      ]
+    },
+    "nativeContainer": {
+      "type": "object",
+      "properties": {
+        "deployments": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "path": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nativeStep"
+          },
+          "minItems": 1
+        },
+        "kind": {
+          "enum": [
+            "object",
+            "array"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "deployments",
+        "path",
+        "kind"
+      ]
+    },
+    "nativeAuthority": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "target": {
+          "$ref": "#/$defs/targetLocation"
+        },
+        "targetRoute": {
+          "type": "string",
+          "minLength": 1
+        },
+        "documentFormat": {
+          "enum": [
+            "json",
+            "jsonc",
+            "jsonc-trailing-commas",
+            "toml"
+          ]
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nativeRegion"
+          },
+          "minItems": 1
+        },
+        "createdContainers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nativeContainer"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "target",
+        "targetRoute",
+        "documentFormat",
+        "regions",
+        "createdContainers"
+      ]
+    },
+    "marketplaceOrigin": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "directory"
+            },
+            "location": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "location"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "git"
+            },
+            "location": {
+              "type": "string",
+              "minLength": 1
+            },
+            "ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "subpath": {
+              "$ref": "#/$defs/relativePath"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "location"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "hosted"
+            },
+            "location": {
+              "type": "string",
+              "pattern": "^https://[^/@?#\\s\\\\]+(?:/[^\\s#\\\\]*)?$(?![\\s\\S])"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "location"
+          ]
+        }
+      ]
+    },
+    "marketplaceCoordinate": {
+      "type": "object",
+      "properties": {
+        "package": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "package",
+        "version"
+      ]
+    },
+    "marketplaceDependency": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "catalog": {
+          "$ref": "#/$defs/marketplaceOrigin"
+        },
+        "coordinate": {
+          "$ref": "#/$defs/marketplaceCoordinate"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "catalog",
+        "coordinate"
+      ]
+    },
+    "marketplacePin": {
+      "type": "object",
+      "properties": {
+        "dependency": {
+          "$ref": "#/$defs/marketplaceDependency"
+        },
+        "archiveDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "sourceAliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "componentRecords": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "contributionDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "catalogCommit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "catalogOrigin": {
+          "$ref": "#/$defs/sourceOrigin"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "dependency",
+        "archiveDigest",
+        "sourceAliases",
+        "componentRecords",
+        "contributionDigest"
+      ]
+    },
+    "catalogID": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "directory",
+            "git",
+            "hosted"
+          ]
+        },
+        "origin": {
+          "$ref": "#/$defs/sourceOrigin"
+        },
+        "subpath": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "hostedIndex": {
+          "type": "string",
+          "pattern": "^https://[^/@?#\\s\\\\]+(?:/[^\\s#\\\\]*)?$(?![\\s\\S])"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "origin"
+      ]
+    },
+    "nodeID": {
+      "type": "object",
+      "properties": {
+        "catalog": {
+          "$ref": "#/$defs/catalogID"
+        },
+        "package": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "catalog",
+        "package"
+      ]
+    },
+    "packageRequirement": {
+      "type": "object",
+      "properties": {
+        "package": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requirement": {
+          "$ref": "#/$defs/marketplaceRequirement"
+        },
+        "catalog": {
+          "$ref": "#/$defs/marketplaceOrigin"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "package",
+        "requirement"
+      ]
+    },
+    "memberKey": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/componentKind"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "name"
+      ]
+    },
+    "memberSelection": {
+      "type": "object",
+      "properties": {
+        "package": {
+          "type": "string",
+          "minLength": 1
+        },
+        "member": {
+          "$ref": "#/$defs/memberKey"
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/agent"
+          }
+        },
+        "catalog": {
+          "$ref": "#/$defs/marketplaceOrigin"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "package",
+        "member",
+        "targets"
+      ]
+    },
+    "marketplaceRoot": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "catalog": {
+          "$ref": "#/$defs/marketplaceOrigin"
+        },
+        "package": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requirement": {
+          "$ref": "#/$defs/marketplaceRequirement"
+        },
+        "selections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/memberSelection"
+          },
+          "maxItems": 1024
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "catalog",
+        "package",
+        "requirement",
+        "selections"
+      ]
+    },
+    "resolvedRoot": {
+      "type": "object",
+      "properties": {
+        "intent": {
+          "$ref": "#/$defs/marketplaceRoot"
+        },
+        "node": {
+          "$ref": "#/$defs/nodeID"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "intent",
+        "node"
+      ]
+    },
+    "resolvedMember": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/memberKey"
+        },
+        "componentID": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceAlias": {
+          "type": "string",
+          "minLength": 1
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/agent"
+          }
+        },
+        "producerResource": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "componentID",
+        "sourceAlias",
+        "targets"
+      ]
+    },
+    "resolvedEdge": {
+      "type": "object",
+      "properties": {
+        "requirement": {
+          "$ref": "#/$defs/packageRequirement"
+        },
+        "target": {
+          "$ref": "#/$defs/nodeID"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "requirement",
+        "target"
+      ]
+    },
+    "hostedEvidence": {
+      "type": "object",
+      "properties": {
+        "indexDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "archiveByteCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "indexRequests": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^https://[^/@?#\\s\\\\]+(?:/[^\\s#\\\\]*)?$(?![\\s\\S])"
+          },
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "archiveRequests": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^https://[^/@?#\\s\\\\]+(?:/[^\\s#\\\\]*)?$(?![\\s\\S])"
+          },
+          "minItems": 1,
+          "maxItems": 6
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "indexDigest",
+        "archiveByteCount",
+        "indexRequests",
+        "archiveRequests"
+      ]
+    },
+    "resolvedNode": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nodeID"
+        },
+        "catalog": {
+          "$ref": "#/$defs/marketplaceOrigin"
+        },
+        "coordinate": {
+          "$ref": "#/$defs/marketplaceCoordinate"
+        },
+        "archiveDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resolvedEdge"
+          },
+          "maxItems": 64
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resolvedMember"
+          }
+        },
+        "componentRecords": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "contributionDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "catalogCommit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hostedEvidence": {
+          "$ref": "#/$defs/hostedEvidence"
+        },
+        "organizationRequirements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/marketplaceRequirement"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "catalog",
+        "coordinate",
+        "archiveDigest",
+        "dependencies",
+        "members",
+        "componentRecords",
+        "contributionDigest"
+      ]
+    },
+    "marketplaceGraph": {
+      "type": "object",
+      "properties": {
+        "roots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resolvedRoot"
+          }
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resolvedNode"
+          },
+          "maxItems": 256
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "roots",
+        "nodes"
+      ]
+    },
+    "pendingDeployment": {
+      "type": "object",
+      "properties": {
+        "ledger": {
+          "$ref": "#",
+          "type": "object",
+          "properties": {
+            "pendingMarketplaceDeployment": {
+              "type": "null"
+            },
+            "nativeAuthorities": {
+              "type": "null"
+            }
+          }
+        },
+        "sharedObjects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/digest"
+          }
+        },
+        "deployedDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "declarationDigest": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "ledger",
+        "sharedObjects",
+        "deployedDigest",
+        "digest",
+        "declarationDigest"
+      ]
+    },
+    "toolchainArtifact": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^https://[^/@?#\\s\\\\]+(?:/[^\\s#\\\\]*)?$(?![\\s\\S])"
+        },
+        "digest": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "digest"
+      ]
+    },
+    "toolchainArtifacts": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/toolchainArtifact"
+      },
+      "minProperties": 1,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*-[a-z0-9_]+(?:-[a-z0-9_]+)?$(?![\\s\\S])"
+      }
+    },
+    "lockedToolchain": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "provider": {
+              "const": "brew"
+            },
+            "package": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+@-]*(?:/[A-Za-z0-9][A-Za-z0-9_.+@-]*){0,2}$(?![\\s\\S])"
+            },
+            "guarantee": {
+              "const": "verified-channel"
+            },
+            "kind": {
+              "enum": [
+                "formula",
+                "cask"
+              ]
+            },
+            "tap": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+@-]*(?:/[A-Za-z0-9][A-Za-z0-9_.+@-]*){0,2}$(?![\\s\\S])"
+            },
+            "resolvedVersion": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._+~,-]*$(?![\\s\\S])"
+            },
+            "resolvedURL": {
+              "type": "string",
+              "pattern": "^https://[^/@?#\\s\\\\]+(?:/[^\\s#\\\\]*)?$(?![\\s\\S])"
+            },
+            "integrity": {
+              "type": "string",
+              "pattern": "^(?:sha256:[a-f0-9]{64}|sha(?:1|256|384|512)-[A-Za-z0-9+/]+={0,2}|h1:[A-Za-z0-9+/]+={0,2})$(?![\\s\\S])"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "provider",
+            "package",
+            "guarantee"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "provider": {
+              "const": "npm"
+            },
+            "package": {
+              "type": "string",
+              "pattern": "^(?:@[a-z0-9][a-z0-9._-]*/)?[a-z0-9][a-z0-9._-]*$(?![\\s\\S])"
+            },
+            "guarantee": {
+              "const": "exact-package"
+            },
+            "resolvedVersion": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$(?![\\s\\S])"
+            },
+            "resolvedURL": {
+              "type": "string",
+              "pattern": "^https://[^/@?#\\s\\\\]+(?:/[^\\s#\\\\]*)?$(?![\\s\\S])"
+            },
+            "integrity": {
+              "type": "string",
+              "pattern": "^(?:sha256:[a-f0-9]{64}|sha(?:1|256|384|512)-[A-Za-z0-9+/]+={0,2}|h1:[A-Za-z0-9+/]+={0,2})$(?![\\s\\S])"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "provider",
+            "package",
+            "guarantee",
+            "resolvedVersion"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "provider": {
+              "const": "cargo"
+            },
+            "package": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$(?![\\s\\S])"
+            },
+            "guarantee": {
+              "const": "exact-package"
+            },
+            "resolvedVersion": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$(?![\\s\\S])"
+            },
+            "resolvedURL": {
+              "type": "string",
+              "pattern": "^https://[^/@?#\\s\\\\]+(?:/[^\\s#\\\\]*)?$(?![\\s\\S])"
+            },
+            "integrity": {
+              "type": "string",
+              "pattern": "^(?:sha256:[a-f0-9]{64}|sha(?:1|256|384|512)-[A-Za-z0-9+/]+={0,2}|h1:[A-Za-z0-9+/]+={0,2})$(?![\\s\\S])"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "provider",
+            "package",
+            "guarantee",
+            "resolvedVersion"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "provider": {
+              "const": "go"
+            },
+            "package": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9.-]*(?:/[A-Za-z0-9_~-][A-Za-z0-9._~-]*)+$(?![\\s\\S])"
+            },
+            "guarantee": {
+              "const": "exact-package"
+            },
+            "resolvedVersion": {
+              "type": "string",
+              "pattern": "^v(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$(?![\\s\\S])"
+            },
+            "resolvedURL": {
+              "type": "string",
+              "pattern": "^https://[^/@?#\\s\\\\]+(?:/[^\\s#\\\\]*)?$(?![\\s\\S])"
+            },
+            "integrity": {
+              "type": "string",
+              "pattern": "^(?:sha256:[a-f0-9]{64}|sha(?:1|256|384|512)-[A-Za-z0-9+/]+={0,2}|h1:[A-Za-z0-9+/]+={0,2})$(?![\\s\\S])"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "provider",
+            "package",
+            "guarantee",
+            "resolvedVersion"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "provider": {
+              "const": "github-release"
+            },
+            "repo": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+$(?![\\s\\S])"
+            },
+            "guarantee": {
+              "const": "exact-artifact"
+            },
+            "artifacts": {
+              "$ref": "#/$defs/toolchainArtifacts"
+            },
+            "resolvedVersion": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._+~-]*$(?![\\s\\S])"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "provider",
+            "repo",
+            "guarantee",
+            "artifacts"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "provider": {
+              "const": "external"
+            },
+            "guarantee": {
+              "const": "observe-only"
+            },
+            "mode": {
+              "const": "observe-only"
+            },
+            "bundleId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*(?:\\.[A-Za-z0-9][A-Za-z0-9-]*)+$(?![\\s\\S])"
+            },
+            "expectedRequirement": {
+              "$ref": "#/$defs/toolchainRequirement"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "provider",
+            "guarantee",
+            "mode"
+          ]
+        }
+      ]
+    },
+    "toolchainRequirement": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "exact": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._+~-]*$(?![\\s\\S])"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "exact"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._+~-]*$(?![\\s\\S])"
+            },
+            "to": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._+~-]*$(?![\\s\\S])"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "from"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "upToNextMinor": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._+~-]*$(?![\\s\\S])"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "upToNextMinor"
+          ]
+        }
+      ]
+    },
+    "platform": {
+      "type": "string",
+      "enum": [
+        "macos",
+        "linux"
+      ]
+    },
+    "targetLocation": {
+      "$ref": "#/$defs/location",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "registered",
+            "absolute"
+          ]
+        }
+      },
+      "required": [
+        "kind"
+      ]
+    }
+  }
+}

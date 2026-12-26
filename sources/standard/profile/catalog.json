@@ -1,111 +1,125 @@
 {
   "organization": {
-    "login": "agents-tools",
-    "name": "agents",
-    "about": "Organization profile, brand and shared standards for agents-tools."
+    "login": "kagome-sh",
+    "name": "Kagome",
+    "about": "Organization profile, brand and shared standards for Kagome."
   },
-  "promise": "Install and update agent skills and instructions, resolved to exact versions.",
-  "secondary": "Works with Codex, Claude Code, Cursor, Gemini CLI and OpenCode. Instructions become managed sections of each agent's instruction file, upstream changes are previewed before you apply them, and the same instructions render for ChatGPT.",
-  "description": "Install and update the skills and instructions of Codex, Claude Code, Cursor, Gemini CLI and OpenCode, resolved to exact versions.",
-  "website": "https://agents-tools.github.io/",
-  "mark": "https://raw.githubusercontent.com/agents-tools/.github/HEAD/profile/assets/icon.png",
+  "promise": "One facet.yaml, every coding agent.",
+  "secondary": "Facet projects configuration across Codex, Claude Code, Cursor, Gemini CLI, OpenCode and Antigravity and manages credentials and quotas across accounts. kago runs agents in isolated Linux micro-VMs.",
+  "description": "Shared configuration and isolated execution for coding agents.",
+  "website": "https://kagome-sh.github.io/",
+  "mark": "assets/icon.png",
   "navigation": {
     "documentation": {
       "label": "Documentation",
-      "url": "https://agents-tools.github.io/"
+      "url": "https://kagome-sh.github.io/"
     },
     "contributing": {
       "label": "Contributing",
-      "url": "https://github.com/agents-tools/.github/blob/master/CONTRIBUTING.md"
+      "url": "https://github.com/kagome-sh/.github/blob/master/CONTRIBUTING.md"
     },
     "security": {
       "label": "Security",
-      "url": "https://github.com/agents-tools/.github/blob/master/SECURITY.md"
+      "url": "https://github.com/kagome-sh/.github/blob/master/SECURITY.md"
     },
     "support": {
       "label": "Support",
-      "url": "https://github.com/agents-tools/.github/blob/master/SUPPORT.md"
+      "url": "https://github.com/kagome-sh/.github/blob/master/SUPPORT.md"
     }
   },
   "quickstart": {
-    "title": "Install Agents",
+    "title": "Install Facet and kago",
     "commands": [
-      "# macOS app",
-      "brew install --cask agents-tools/tap/agents-app",
-      "# Or open the latest release to download the macOS app",
-      "open https://github.com/agents-tools/app/releases/latest",
-      "# Command-line tool",
-      "brew install agents-tools/tap/agents",
-      "agents skills add owner/repo name",
-      "agents skills list"
+      "# Facet for macOS",
+      "brew install --cask kagome-sh/tap/facet",
+      "# Facet CLI",
+      "brew install kagome-sh/tap/facet",
+      "# kago CLI",
+      "brew install kagome-sh/tap/kago"
     ]
   },
   "groups": [
     {
-      "title": "Use agents",
+      "title": "Control plane",
       "repositories": [
         {
           "name": "app",
-          "outcome": "Manage agent configuration on macOS 15 or later and review changes before applying them.",
-          "icon": "https://raw.githubusercontent.com/agents-tools/.github/HEAD/profile/assets/icon.png",
-          "kind": "tool",
-          "title": "Agents App",
-          "about": "Native macOS app for managing agent configuration."
+          "outcome": "Manage agent configuration, credentials and quotas from the native macOS app.",
+          "icon": "assets/icon.png",
+          "kind": "app",
+          "title": "Facet",
+          "about": "Native macOS app for configuring coding agents and managing accounts."
         },
         {
-          "name": "cli",
-          "outcome": "The agents command: add skills and instructions from local paths, Git repositories or well-known indexes, write them for each agent, restore them from the lock and watch sources for changes.",
-          "icon": "https://raw.githubusercontent.com/agents-tools/cli/HEAD/.github/assets/logo/logo.png",
+          "name": "facet",
+          "outcome": "Apply one facet.yaml across coding agents and manage credentials and quotas from the command line.",
+          "icon": "assets/icon.png",
           "kind": "tool",
-          "title": "agents",
-          "about": "Install and update agent skills and instructions, resolved to exact versions."
+          "title": "facet",
+          "about": "Command-line control plane for configuring coding agents from facet.yaml."
         }
       ]
     },
     {
-      "title": "Build on it",
+      "title": "Execution plane",
       "repositories": [
         {
-          "name": "agents-core",
-          "outcome": "Swift library behind agents and skill: sources, declaration, lock, cache, skills and instructions.",
-          "icon": "https://raw.githubusercontent.com/agents-tools/agents-core/HEAD/.github/assets/logo/logo.svg",
+          "name": "kago",
+          "outcome": "Run agents in per-provider Linux micro-VMs with in-memory credential isolation, quota routing and workspace projection.",
+          "icon": "assets/icon.png",
+          "kind": "tool",
+          "title": "kago",
+          "about": "Run coding agents in isolated, persistent Linux micro-VMs."
+        }
+      ]
+    },
+    {
+      "title": "Build on Kagome",
+      "repositories": [
+        {
+          "name": "core",
+          "outcome": "Use the Swift 6 libraries for paths, manifests, skills, instructions, updates, credentials and usage.",
+          "icon": "assets/icon.png",
           "kind": "library",
-          "title": "agents-core",
-          "about": "Swift libraries behind agents and skill: sources, locks, skills, instructions and watch."
+          "title": "core",
+          "about": "Shared Swift libraries for Facet and skill."
+        },
+        {
+          "name": "spec",
+          "outcome": "Implement the open format using schemas, profiles, conformance fixtures and behavior vectors.",
+          "icon": "assets/icon.png",
+          "kind": "library",
+          "title": "spec",
+          "about": "Open specification for facet.yaml and facet.lock."
         },
         {
           "name": "github-workflows",
-          "outcome": "Shared GitHub Actions workflows and checks for agents-tools and skill-cli repositories.",
-          "icon": "https://raw.githubusercontent.com/agents-tools/.github/HEAD/profile/assets/icon.png",
+          "outcome": "Run shared GitHub Actions validation, policy and release checks.",
+          "icon": "assets/icon.png",
           "kind": "tool",
           "title": "github-workflows",
-          "about": "Shared GitHub Actions workflows and checks for agents-tools and skill-cli repositories."
+          "about": "Shared GitHub Actions workflows and checks for Kagome and skill-cli repositories."
         }
       ]
     },
     {
-      "title": "Install",
+      "title": "Distribution and documentation",
       "repositories": [
         {
           "name": "homebrew-tap",
-          "outcome": "Install the Agents macOS app and command-line tool with Homebrew.",
-          "icon": "https://raw.githubusercontent.com/agents-tools/.github/HEAD/profile/assets/icon.png",
+          "outcome": "Install Facet for macOS and the facet and kago command-line tools with Homebrew.",
+          "icon": "assets/icon.png",
           "kind": "distribution",
           "title": "homebrew-tap",
-          "about": "Install agents with Homebrew."
-        }
-      ]
-    },
-    {
-      "title": "Learn",
-      "repositories": [
+          "about": "Homebrew tap for Facet and kago."
+        },
         {
-          "name": "agents-tools.github.io",
-          "outcome": "Source for the agents website.",
-          "icon": "https://raw.githubusercontent.com/agents-tools/.github/HEAD/profile/assets/icon.png",
+          "name": "kagome-sh.github.io",
+          "outcome": "Read the product documentation and versioned specification.",
+          "icon": "assets/icon.png",
           "kind": "website",
-          "title": "agents-tools.github.io",
-          "about": "Source for the agents website."
+          "title": "kagome-sh.github.io",
+          "about": "Source for the Kagome website and documentation."
         }
       ]
     }

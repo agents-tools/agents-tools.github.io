@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kagome-sh.github.io/spec/v0.1/schemas/well-known-index.schema.json",
+  "title": "Facet Well-Known discovery index",
+  "description": "Facet discovery index for published assets or an Agent Skills discovery projection.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "const": "https://kagome-sh.github.io/spec/v0.1/schemas/well-known-index.schema.json"
+        },
+        "publisher": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url": {
+              "type": "string",
+              "pattern": "^https://[^/@?#\\s\\\\]+(?:/[^\\s#\\\\]*)?$(?![\\s\\S])"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "name"
+          ]
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/skill",
+            "type": "object",
+            "unevaluatedProperties": false
+          }
+        },
+        "instructions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^(?:(?:https?://[^/@?#\\s\\\\]+)(?:/[^\\s#\\\\]*)?|(?!//)[^:/?#\\s\\\\][^:#\\s\\\\]*|/(?!/)[^\\s#\\\\]*)$(?![\\s\\S])"
+              },
+              "digest": {
+                "$ref": "#/$defs/digest"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "url",
+              "digest"
+            ]
+          }
+        },
+        "mcpServers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^(?:(?:https?://[^/@?#\\s\\\\]+)(?:/[^\\s#\\\\]*)?|(?!//)[^:/?#\\s\\\\][^:#\\s\\\\]*|/(?!/)[^\\s#\\\\]*)$(?![\\s\\S])"
+              },
+              "digest": {
+                "$ref": "#/$defs/digest"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "url",
+              "digest"
+            ]
+          }
+        },
+        "catalogs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^https://[^/@?#\\s\\\\]+(?:/[^\\s#\\\\]*)?$(?![\\s\\S])"
+              },
+              "digest": {
+                "$ref": "#/$defs/digest"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "url",
+              "digest"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "const": "https://schemas.agentskills.io/discovery/0.2.0/schema.json"
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/skill"
+          }
+        }
+      },
+      "required": [
+        "$schema",
+        "skills"
+      ]
+    }
+  ],
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$(?![\\s\\S])"
+    },
+    "skill": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$(?![\\s\\S])",
+          "maxLength": 64
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^(?:(?:https?://[^/@?#\\s\\\\]+)(?:/[^\\s#\\\\]*)?|(?!//)[^:/?#\\s\\\\][^:#\\s\\\\]*|/(?!/)[^\\s#\\\\]*)$(?![\\s\\S])"
+        },
+        "digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "type": {
+          "enum": [
+            "skill-md",
+            "archive"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        }
+      },
+      "required": [
+        "name",
+        "url",
+        "digest",
+        "type",
+        "description"
+      ]
+    }
+  }
+}

@@ -1,36 +1,35 @@
 {
-  "name": "agents",
-  "origin": "https://agents-tools.github.io",
+  "name": "Kagome",
+  "origin": "https://kagome-sh.github.io",
   "sources": {
     "standard": {
-      "repository": "agents-tools/.github",
+      "repository": "kagome-sh/.github",
       "paths": [
         "profile/catalog.json",
         "profile/assets/icon.png",
+        "DESIGN.md",
         ".github/design/fonts/GoogleSansCode[MONO,wght].ttf",
         ".github/design/fonts/OFL.txt",
         "LICENSE"
       ]
     },
-    "cli": {
-      "repository": "agents-tools/cli",
+    "spec": {
+      "repository": "kagome-sh/spec",
       "paths": [
-        "README.md",
-        "Documentation/Reference/CLI.md",
-        ".github/assets/terminal/terminal-light.svg",
-        ".github/assets/terminal/terminal-dark.svg",
-        ".github/assets/logo/logo.png",
-        ".github/assets/social-preview/social-preview.png",
-        "LICENSE"
+        "LICENSE",
+        "spec/v0.1/SPEC.md",
+        "spec/v0.1/profiles/antigravity.json",
+        "spec/v0.1/profiles/claude-code.json",
+        "spec/v0.1/profiles/codex.json",
+        "spec/v0.1/profiles/cursor.json",
+        "spec/v0.1/profiles/gemini-cli.json",
+        "spec/v0.1/profiles/opencode.json",
+        "spec/v0.1/schemas/agent-profile.schema.json",
+        "spec/v0.1/schemas/lockfile.schema.json",
+        "spec/v0.1/schemas/manifest.schema.json",
+        "spec/v0.1/schemas/policy.schema.json",
+        "spec/v0.1/schemas/well-known-index.schema.json"
       ]
-    },
-    "app": {
-      "repository": "agents-tools/app",
-      "paths": ["README.md"]
-    },
-    "core": {
-      "repository": "agents-tools/agents-core",
-      "paths": [".github/assets/logo/logo.svg", "LICENSE"]
     }
   }
 }

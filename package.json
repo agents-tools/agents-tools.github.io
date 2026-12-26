@@ -1,5 +1,5 @@
 {
-  "name": "agents-tools.github.io",
+  "name": "kagome-sh.github.io",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,7 +8,7 @@
     "preview": "vite preview",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check:html": "node scripts/render-site.mjs && html-validate .build/site/index.html .build/site/docs/cli/index.html",
+    "check:html": "node scripts/render-site.mjs && html-validate .build/site/index.html .build/site/docs/cli/index.html .build/site/spec/v0.1/index.html",
     "check:links": "node scripts/check-links.mjs",
     "sources:update": "node scripts/sources.mjs update",
     "sources:check": "node scripts/sources.mjs check",

@@ -4,15 +4,13 @@ import { readFileSync } from "node:fs";
 import { site } from "../scripts/site.mjs";
 
 const catalog = JSON.parse(readFileSync("sources/standard/profile/catalog.json", "utf8"));
-// The Install section's first paragraph, as rendered text.
-const installLead = readFileSync("sources/cli/README.md", "utf8")
-  .split(/^## Install$/m)[1]
-  .trim()
-  .split(/\n\s*\n/)[0]
-  .replace(/[`*_]/g, "")
-  .replace(/\s+/g, " ");
+const titles = {
+  "/": catalog.promise,
+  "/docs/cli/": "CLI Reference",
+  "/spec/v0.1/": "Facet Specification v0.1",
+};
 
-for (const path of ["/", "/docs/cli/"]) {
+for (const [path, title] of Object.entries(titles)) {
   test(`${path} renders accessibly with local assets and resolving links`, async ({
     page,
     request,
@@ -29,9 +27,7 @@ for (const path of ["/", "/docs/cli/"]) {
     });
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      path === "/" ? catalog.promise : "CLI Reference",
-    );
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
@@ -56,7 +52,7 @@ for (const path of ["/", "/docs/cli/"]) {
     if (path === "/") {
       await expect(page.locator(".lede")).toHaveText(catalog.secondary);
       expect(await page.locator(".quick-look img").evaluate((image) => image.currentSrc)).toContain(
-        `/assets/cli/github/assets/terminal/terminal-${testInfo.project.use.colorScheme}.svg`,
+        `/assets/terminal/terminal-${testInfo.project.use.colorScheme}.svg`,
       );
       const recording = await page.locator(".quick-look img").evaluate((image) => ({
         width: image.getBoundingClientRect().width,
@@ -76,28 +72,34 @@ for (const path of ["/", "/docs/cli/"]) {
       } else {
         expect(scrolling.scrollWidth).toBe(scrolling.width);
       }
-      if (site.sources.app) {
-        const install = page.getByRole("region", { name: "Install", exact: true });
-        await expect(install.getByRole("heading", { name: "macOS App" })).toBeVisible();
-        await expect(install.locator("#cli + p")).toHaveText(installLead);
-        await expect(
-          install.getByText("brew install --cask agents-tools/tap/agents-app"),
-        ).toBeVisible();
-        await expect(install.getByText("brew install agents-tools/tap/agents")).toBeVisible();
-        await expect(
-          install.locator(
-            `a[href="https://github.com/${site.sources.app.repository}/releases/latest"]`,
-          ),
-        ).toBeVisible();
-        await expect(
-          page.locator(`.repositories a[href="https://github.com/${site.sources.app.repository}"]`),
-        ).toBeVisible();
-      } else {
-        await expect(page.locator("#install + p")).toHaveText(installLead);
+      const install = page.getByRole("region", { name: "Install", exact: true });
+      for (const [heading, command] of [
+        ["Facet.app", "brew install --cask kagome-sh/tap/facet"],
+        ["Facet CLI", "brew install kagome-sh/tap/facet"],
+        ["kago", "brew install kagome-sh/tap/kago"],
+      ]) {
+        await expect(install.getByRole("heading", { name: heading, exact: true })).toBeVisible();
+        await expect(install.getByText(command, { exact: heading !== "Facet CLI" })).toBeVisible();
       }
+      const app = `https://github.com/${catalog.organization.login}/app`;
+      await expect(install.locator(`a[href="${app}/releases/latest"]`)).toBeVisible();
+      await expect(page.locator(`.repositories a[href="${app}"]`)).toBeVisible();
       await expect(page.locator(".repositories li")).toHaveCount(
         catalog.groups.flatMap((group) => group.repositories).length,
       );
+    }
+    if (path === "/spec/v0.1/" && testInfo.project.name === "light-1280") {
+      const prefix = path.slice(1);
+      const specFiles = site.sources.spec.paths.filter((file) => file.startsWith(prefix));
+      for (const file of specFiles) {
+        const response = await request.get(`/${file}`);
+        expect(response.status(), file).toBe(200);
+        expect(await response.body(), file).toEqual(readFileSync(`sources/spec/${file}`));
+        if (file.endsWith(".schema.json")) {
+          expect(response.headers()["content-type"]).toContain("application/json");
+          expect((await response.json()).$id).toBe(`${site.origin}/${file}`);
+        }
+      }
     }
     const hrefs = await page
       .locator("a[href]")

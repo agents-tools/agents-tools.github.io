@@ -1,0 +1,500 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kagome-sh.github.io/spec/v0.1/schemas/agent-profile.schema.json",
+  "title": "Facet agent profile",
+  "description": "Informative profile of a client's native routes, formats, and capabilities.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "enum": [
+        "codex",
+        "claude-code",
+        "cursor",
+        "gemini-cli",
+        "opencode",
+        "antigravity"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "commands": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/command"
+      },
+      "minItems": 1
+    },
+    "skills": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "type": "object",
+          "properties": {
+            "install": {
+              "$ref": "#/$defs/location"
+            },
+            "scan": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/location"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "install",
+            "scan"
+          ],
+          "additionalProperties": false
+        },
+        "user": {
+          "type": "object",
+          "properties": {
+            "install": {
+              "$ref": "#/$defs/location"
+            },
+            "scan": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/location"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "install",
+            "scan"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "project",
+        "user"
+      ],
+      "additionalProperties": false
+    },
+    "instructions": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/instruction"
+          },
+          "minItems": 1
+        },
+        "user": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/instruction"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "project",
+        "user"
+      ],
+      "additionalProperties": false
+    },
+    "mcp": {
+      "type": "object",
+      "properties": {
+        "surfaces": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "codexCLI",
+              "claudeCode",
+              "cursorEditor",
+              "cursorCLI",
+              "geminiCLI",
+              "openCodeCLI",
+              "antigravity"
+            ]
+          },
+          "minItems": 1
+        },
+        "loweringFormat": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "object",
+          "properties": {
+            "revision": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "revision",
+            "sources"
+          ],
+          "additionalProperties": false
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/mcpTarget"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "surfaces",
+        "loweringFormat",
+        "evidence",
+        "targets"
+      ],
+      "additionalProperties": false
+    },
+    "nativeComponents": {
+      "type": "object",
+      "properties": {
+        "loweringFormat": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "object",
+          "properties": {
+            "revision": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "revision",
+            "sources"
+          ],
+          "additionalProperties": false
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/capability"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "loweringFormat",
+        "evidence",
+        "capabilities"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "const": "https://kagome-sh.github.io/spec/v0.1/schemas/agent-profile.schema.json"
+    },
+    "macOSApplication": {
+      "type": "object",
+      "properties": {
+        "bundleId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "versionEvidence": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "const": "Contents/Info.plist"
+            },
+            "key": {
+              "const": "CFBundleShortVersionString"
+            }
+          },
+          "required": [
+            "path",
+            "key"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "bundleId",
+        "versionEvidence"
+      ],
+      "additionalProperties": false
+    },
+    "nativeLocations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nativeLocation"
+      },
+      "minItems": 1
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "commands",
+    "skills",
+    "instructions",
+    "mcp",
+    "nativeComponents"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "location": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "overrides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "environment": {
+                "type": "string",
+                "minLength": 1
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "environment",
+              "path"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "instruction": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "$ref": "#/$defs/location"
+        },
+        "role": {
+          "enum": [
+            "fixed",
+            "rule-directory",
+            "forwarding-candidate"
+          ]
+        },
+        "documentFormat": {
+          "enum": [
+            "markdown",
+            "mdc"
+          ]
+        },
+        "loweringFormat": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "location",
+        "role",
+        "documentFormat"
+      ],
+      "additionalProperties": false
+    },
+    "mcpTarget": {
+      "type": "object",
+      "properties": {
+        "route": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "enum": [
+            "user",
+            "project",
+            "local"
+          ]
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        },
+        "documentFormat": {
+          "enum": [
+            "json",
+            "jsonc",
+            "jsonc-trailing-commas",
+            "toml",
+            "markdown",
+            "mdc",
+            "text"
+          ]
+        },
+        "serverKeyPath": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "route",
+        "scope",
+        "location",
+        "documentFormat",
+        "serverKeyPath"
+      ],
+      "additionalProperties": false
+    },
+    "nativeLocation": {
+      "type": "object",
+      "properties": {
+        "route": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "enum": [
+            "project",
+            "user",
+            "local"
+          ]
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        },
+        "documentFormat": {
+          "enum": [
+            "json",
+            "jsonc",
+            "jsonc-trailing-commas",
+            "toml",
+            "markdown",
+            "mdc",
+            "text"
+          ]
+        }
+      },
+      "required": [
+        "route",
+        "scope",
+        "location",
+        "documentFormat"
+      ],
+      "additionalProperties": false
+    },
+    "command": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "enum": [
+            "agentCLI",
+            "editorLauncher"
+          ]
+        },
+        "versionEvidence": {
+          "enum": [
+            "unknown",
+            "macOSApplication"
+          ]
+        },
+        "resolvedPathComponent": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bundleExecutableSuffix": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "name",
+        "role",
+        "versionEvidence"
+      ],
+      "additionalProperties": false
+    },
+    "capability": {
+      "type": "object",
+      "properties": {
+        "surface": {
+          "enum": [
+            "codexCLI",
+            "claudeCode",
+            "cursorEditor",
+            "cursorCLI",
+            "geminiCLI",
+            "openCodeCLI",
+            "antigravity",
+            "cursorCloud"
+          ]
+        },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "project",
+              "user"
+            ]
+          },
+          "minItems": 1
+        },
+        "kinds": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "command",
+              "subagent",
+              "hook",
+              "permissions",
+              "ignore",
+              "lspServer",
+              "plugin"
+            ]
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "surface",
+        "scopes",
+        "kinds"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

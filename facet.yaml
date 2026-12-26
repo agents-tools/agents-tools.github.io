@@ -3,4 +3,4 @@ components:
   - kind: instructions
     agents: [claude-code, codex]
     sections:
-      - {name: guide}
+      - { name: guide }

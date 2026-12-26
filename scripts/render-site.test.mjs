@@ -8,18 +8,17 @@ import { site } from "./site.mjs";
 const inputs = {
   manifest: JSON.parse(await readFile("sources.json", "utf8")),
   catalog: JSON.parse(await readFile("sources/standard/profile/catalog.json", "utf8")),
-  readme: await readFile("sources/cli/README.md", "utf8"),
-  appReadme: site.sources.app ? await readFile("sources/app/README.md", "utf8") : undefined,
-  reference: await readFile("sources/cli/Documentation/Reference/CLI.md", "utf8"),
+  homeCopy: await readFile("src/content/home.md", "utf8"),
+  reference: await readFile("src/content/cli.md", "utf8"),
   demoSvgs: {
-    light: await readFile("sources/cli/.github/assets/terminal/terminal-light.svg", "utf8"),
-    dark: await readFile("sources/cli/.github/assets/terminal/terminal-dark.svg", "utf8"),
+    light: await readFile("src/assets/terminal/terminal-light.svg", "utf8"),
+    dark: await readFile("src/assets/terminal/terminal-dark.svg", "utf8"),
   },
 };
 
 const RAW = "https://raw.githubusercontent.com";
 const STANDARD = site.sources.standard.repository;
-const CLI = site.sources.cli.repository;
+const CLI = `${inputs.catalog.organization.login}/facet`;
 
 for (const url of [
   `${RAW}/${STANDARD}/HEAD/profile/assets/icon.png" onerror="alert(1)`,
@@ -74,11 +73,11 @@ for (const value of ["bad/name", 'bad"name', "bad?name", "", null, 123]) {
 test("renders repository outcomes as escaped plain text", () => {
   const candidate = structuredClone(inputs);
   candidate.catalog.groups[0].repositories[0].outcome =
-    '[link](javascript:alert(1)) <script>alert("x")</script> `agents`';
+    '[link](javascript:alert(1)) <script>alert("x")</script> `facet`';
   const { home } = renderSite(candidate);
   assert.ok(
     home.includes(
-      "[link](javascript:alert(1)) &lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; `agents`",
+      "[link](javascript:alert(1)) &lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; `facet`",
     ),
   );
   assert.ok(!home.includes('href="javascript:'));
@@ -91,21 +90,19 @@ function elements(node, tagName) {
   ];
 }
 
-test("serves the terminal demo's theme images with the README alternative text and high priority", () => {
-  const candidate = structuredClone(inputs);
-  candidate.readme = `<img src=".github/assets/terminal/terminal-light.svg" alt="Session &quot;quoted&quot; &amp; steps">\n${candidate.readme}`;
-  const document = parse(renderSite(candidate).home);
+test("serves the terminal demo's theme images with alternative text and high priority", () => {
+  const document = parse(renderSite(inputs).home);
   const demo = elements(document, "img").find((node) =>
     node.attrs.some(({ name, value }) => name === "src" && value.endsWith("terminal-light.svg")),
   );
   const attributes = Object.fromEntries(demo.attrs.map(({ name, value }) => [name, value]));
-  assert.equal(attributes.src, "/assets/cli/github/assets/terminal/terminal-light.svg");
-  assert.equal(attributes.alt, 'Session "quoted" & steps');
+  assert.equal(attributes.src, "/assets/terminal/terminal-light.svg");
+  assert.match(attributes.alt, /Facet.*facet\.lock/);
   assert.equal(attributes.fetchpriority, "high");
   const source = elements(demo.parentNode, "source")[0];
   assert.deepEqual(Object.fromEntries(source.attrs.map(({ name, value }) => [name, value])), {
     media: "(prefers-color-scheme: dark)",
-    srcset: "/assets/cli/github/assets/terminal/terminal-dark.svg",
+    srcset: "/assets/terminal/terminal-dark.svg",
   });
 });
 
@@ -246,8 +243,8 @@ test("links the website's own documentation in the header, not the footer", () =
 
 test("serves vendored files at paths without hidden segments", () => {
   assert.equal(
-    servedAsset("sources/cli/.github/assets/logo/logo.png"),
-    "/assets/cli/github/assets/logo/logo.png",
+    servedAsset("sources/standard/.github/design/fonts/OFL.txt"),
+    "/assets/standard/github/design/fonts/OFL.txt",
   );
   const { home, documentation } = renderSite(inputs);
   for (const html of [home, documentation])
@@ -255,34 +252,31 @@ test("serves vendored files at paths without hidden segments", () => {
       assert.ok(!path.split("/").some((segment) => segment.startsWith(".")), path);
 });
 
-test(
-  "renders the macOS App and CLI instructions together under Install",
-  { skip: !site.sources.app },
-  () => {
-    const candidate = structuredClone(inputs);
-    candidate.appReadme =
-      "## Install\n[Signed download](Documentation/Release.md)\n### Requirements\nmacOS 15 or later";
-    const document = parse(renderSite(candidate).home);
-    const install = elements(document, "section").find((node) =>
-      node.attrs.some(({ name, value }) => name === "aria-labelledby" && value === "install"),
-    );
-    assert.deepEqual(
-      elements(install, "h3").map((heading) => heading.childNodes[0].value),
-      ["macOS App", "CLI"],
-    );
-    assert.equal(elements(install, "h4")[0].childNodes[0].value, "Requirements");
-    const revision = candidate.manifest.files.find(
-      ({ repository }) => repository === site.sources.app.repository,
-    ).revision;
-    assert.ok(
-      elements(install, "a").some((link) =>
-        link.attrs.some(
-          ({ name, value }) =>
-            name === "href" &&
-            value ===
-              `https://github.com/${site.sources.app.repository}/blob/${revision}/Documentation/Release.md`,
-        ),
+test("renders the three Kagome installation options under Install", () => {
+  const document = parse(renderSite(inputs).home);
+  const install = elements(document, "section").find((node) =>
+    node.attrs.some(({ name, value }) => name === "aria-labelledby" && value === "install"),
+  );
+  assert.deepEqual(
+    elements(install, "h3").map((heading) => heading.childNodes[0].value),
+    ["Facet.app", "Facet CLI", "kago"],
+  );
+  assert.ok(
+    elements(install, "a").some((link) =>
+      link.attrs.some(
+        ({ name, value }) =>
+          name === "href" &&
+          value === `https://github.com/${inputs.catalog.organization.login}/app/releases/latest`,
       ),
-    );
-  },
-);
+    ),
+  );
+});
+
+test("resolves catalog-relative artwork to the vendored organization mark", () => {
+  const candidate = structuredClone(inputs);
+  candidate.catalog.mark = "assets/icon.png";
+  const { home } = renderSite(candidate);
+  assert.ok(
+    home.includes('rel="icon" type="image/png" href="/assets/standard/profile/assets/icon.png"'),
+  );
+});

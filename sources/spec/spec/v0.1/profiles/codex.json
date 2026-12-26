@@ -1,0 +1,193 @@
+{
+  "$schema": "https://kagome-sh.github.io/spec/v0.1/schemas/agent-profile.schema.json",
+  "id": "codex",
+  "name": "Codex",
+  "commands": [
+    {
+      "name": "codex",
+      "role": "agentCLI",
+      "versionEvidence": "unknown"
+    }
+  ],
+  "skills": {
+    "project": {
+      "install": {
+        "path": ".agents/skills"
+      },
+      "scan": [
+        {
+          "path": ".agents/skills"
+        }
+      ]
+    },
+    "user": {
+      "install": {
+        "path": "~/.codex/skills",
+        "overrides": [
+          {
+            "environment": "CODEX_HOME",
+            "path": "$CODEX_HOME/skills"
+          }
+        ]
+      },
+      "scan": [
+        {
+          "path": "~/.codex/skills",
+          "overrides": [
+            {
+              "environment": "CODEX_HOME",
+              "path": "$CODEX_HOME/skills"
+            }
+          ]
+        },
+        {
+          "path": "~/.agents/skills"
+        }
+      ]
+    }
+  },
+  "instructions": {
+    "project": [
+      {
+        "location": {
+          "path": "AGENTS.md"
+        },
+        "role": "fixed",
+        "documentFormat": "markdown"
+      }
+    ],
+    "user": [
+      {
+        "location": {
+          "path": "~/.codex/AGENTS.md",
+          "overrides": [
+            {
+              "environment": "CODEX_HOME",
+              "path": "$CODEX_HOME/AGENTS.md"
+            }
+          ]
+        },
+        "role": "fixed",
+        "documentFormat": "markdown"
+      }
+    ]
+  },
+  "mcp": {
+    "surfaces": [
+      "codexCLI"
+    ],
+    "loweringFormat": "agents/codex-mcp",
+    "evidence": {
+      "revision": "092d3acd6bec3e3a14bdc7e7a2810ab628ab759d",
+      "sources": [
+        "codex-rs/config/src/config_toml.rs",
+        "codex-rs/config/src/mcp_types.rs"
+      ]
+    },
+    "targets": [
+      {
+        "route": "codex.mcp.project",
+        "scope": "project",
+        "location": {
+          "path": ".codex/config.toml"
+        },
+        "documentFormat": "toml",
+        "serverKeyPath": [
+          "mcp_servers"
+        ]
+      },
+      {
+        "route": "codex.mcp.user",
+        "scope": "user",
+        "location": {
+          "path": "~/.codex/config.toml",
+          "overrides": [
+            {
+              "environment": "CODEX_HOME",
+              "path": "$CODEX_HOME/config.toml"
+            }
+          ]
+        },
+        "documentFormat": "toml",
+        "serverKeyPath": [
+          "mcp_servers"
+        ]
+      }
+    ]
+  },
+  "nativeComponents": {
+    "loweringFormat": "agents/codex-components",
+    "evidence": {
+      "revision": "092d3acd6bec3e3a14bdc7e7a2810ab628ab759d",
+      "sources": [
+        "codex-rs/config/src/config_toml.rs",
+        "codex-rs/agent-roles/src/agent_role_config.rs",
+        "codex-rs/agent-roles/src/loader.rs",
+        "codex-rs/config/src/hook_config.rs",
+        "codex-rs/hooks/src/engine/command_runner.rs"
+      ]
+    },
+    "capabilities": [
+      {
+        "surface": "codexCLI",
+        "scopes": [
+          "project",
+          "user"
+        ],
+        "kinds": [
+          "subagent",
+          "hook"
+        ]
+      }
+    ]
+  },
+  "nativeLocations": [
+    {
+      "route": "codexAgent.project",
+      "scope": "project",
+      "location": {
+        "path": ".codex/agents"
+      },
+      "documentFormat": "toml"
+    },
+    {
+      "route": "codexAgent.user",
+      "scope": "user",
+      "location": {
+        "path": "~/.codex/agents",
+        "overrides": [
+          {
+            "environment": "CODEX_HOME",
+            "path": "$CODEX_HOME/agents"
+          }
+        ]
+      },
+      "documentFormat": "toml"
+    },
+    {
+      "route": "codex.hooks.project",
+      "scope": "project",
+      "location": {
+        "path": ".codex/hooks.json"
+      },
+      "documentFormat": "json"
+    },
+    {
+      "route": "codex.hooks.user",
+      "scope": "user",
+      "location": {
+        "path": "~/.codex/hooks.json",
+        "overrides": [
+          {
+            "environment": "CODEX_HOME",
+            "path": "$CODEX_HOME/hooks.json"
+          }
+        ]
+      },
+      "documentFormat": "json"
+    }
+  ],
+  "notes": [
+    "Host-mode plugins use vendor synchronization with user or project enablement. Project cleanup retires its toggle and preserves the vendor cache."
+  ]
+}

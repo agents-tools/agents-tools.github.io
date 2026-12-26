@@ -1,0 +1,25 @@
+{
+  "title": "Facet",
+  "steps": [
+    {
+      "command": "facet skill add ~/team-rules pdf",
+      "output": "Installed pdf for claude-code, codex (link)."
+    },
+    {
+      "command": "facet instruction add ~/team-rules code-review commits",
+      "output": "Added code-review, commits to AGENTS.md (claude-code, codex)."
+    },
+    {
+      "command": "git -C ~/team-rules commit -qam \"docs: review tests\"",
+      "output": ""
+    },
+    {
+      "command": "facet update --apply",
+      "output": "~ changed  code-review (instructions)  local:~/team-rules  6fd753f -> 73473df\n= repinned  commits (instructions)  local:~/team-rules  6fd753f -> 73473df\n= repinned  pdf  local:~/team-rules  6fd753f -> 73473df\n  = unchanged  claude-code (link)  .claude/skills/pdf\n  = unchanged  codex (link)  .agents/skills/pdf\nAGENTS.md (claude-code, codex)\n--- a/AGENTS.md\n+++ b/AGENTS.md\n@@ -3,7 +3,9 @@\n # Code review\n \n Check correctness.\n-Review code.\n+Review code and tests.\n+Check edge cases.\n+Record findings.\n \n # Commits\n \nUpdated pdf for claude-code, codex: 6fd753f -> 73473df.\nUpdated AGENTS.md."
+    },
+    {
+      "command": "facet install --check",
+      "output": "Toolchains\nAssets current\nEnvironment is converged."
+    }
+  ]
+}

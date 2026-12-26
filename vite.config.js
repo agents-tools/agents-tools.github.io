@@ -12,6 +12,7 @@ export default defineConfig({
       input: {
         home: resolve(".build/site/index.html"),
         cli: resolve(".build/site/docs/cli/index.html"),
+        spec: resolve(".build/site/spec/v0.1/index.html"),
       },
     },
   },

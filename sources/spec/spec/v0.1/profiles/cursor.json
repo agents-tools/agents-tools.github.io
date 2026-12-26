@@ -1,0 +1,247 @@
+{
+  "$schema": "https://kagome-sh.github.io/spec/v0.1/schemas/agent-profile.schema.json",
+  "id": "cursor",
+  "name": "Cursor",
+  "commands": [
+    {
+      "name": "cursor",
+      "role": "editorLauncher",
+      "versionEvidence": "macOSApplication",
+      "bundleExecutableSuffix": "/Contents/Resources/app/bin/cursor"
+    },
+    {
+      "name": "cursor-agent",
+      "role": "agentCLI",
+      "versionEvidence": "unknown"
+    },
+    {
+      "name": "agent",
+      "role": "agentCLI",
+      "versionEvidence": "unknown",
+      "resolvedPathComponent": "cursor-agent"
+    }
+  ],
+  "skills": {
+    "project": {
+      "install": {
+        "path": ".agents/skills"
+      },
+      "scan": [
+        {
+          "path": ".agents/skills"
+        },
+        {
+          "path": ".cursor/skills"
+        }
+      ]
+    },
+    "user": {
+      "install": {
+        "path": "~/.cursor/skills"
+      },
+      "scan": [
+        {
+          "path": "~/.cursor/skills"
+        },
+        {
+          "path": "~/.agents/skills"
+        }
+      ]
+    }
+  },
+  "instructions": {
+    "project": [
+      {
+        "location": {
+          "path": "AGENTS.md"
+        },
+        "role": "fixed",
+        "documentFormat": "markdown"
+      },
+      {
+        "location": {
+          "path": ".cursor/rules"
+        },
+        "role": "rule-directory",
+        "documentFormat": "mdc",
+        "loweringFormat": "agents/cursor-rule"
+      }
+    ],
+    "user": [
+      {
+        "location": {
+          "path": "~/.cursor/rules"
+        },
+        "role": "rule-directory",
+        "documentFormat": "mdc",
+        "loweringFormat": "agents/cursor-rule"
+      }
+    ]
+  },
+  "mcp": {
+    "surfaces": [
+      "cursorEditor",
+      "cursorCLI"
+    ],
+    "loweringFormat": "agents/cursor-mcp",
+    "evidence": {
+      "revision": "sha256:f5e70852d7122b56fd3136b3659dfc1d430ab363f763431f617839fdea8df7d4",
+      "sources": [
+        "https://cursor.com/docs/mcp",
+        "https://cursor.com/docs/cli/using"
+      ]
+    },
+    "targets": [
+      {
+        "route": "cursor.mcp.project",
+        "scope": "project",
+        "location": {
+          "path": ".cursor/mcp.json"
+        },
+        "documentFormat": "json",
+        "serverKeyPath": [
+          "mcpServers"
+        ]
+      },
+      {
+        "route": "cursor.mcp.user",
+        "scope": "user",
+        "location": {
+          "path": "~/.cursor/mcp.json"
+        },
+        "documentFormat": "json",
+        "serverKeyPath": [
+          "mcpServers"
+        ]
+      }
+    ]
+  },
+  "nativeComponents": {
+    "loweringFormat": "agents/cursor-components",
+    "evidence": {
+      "revision": "sha256:663204a0c4521fccc5ed534e5b81f3c084e9bd691cadf6882a2e95667519b9e0",
+      "sources": [
+        "https://cursor.com/docs/subagents",
+        "https://docs.cursor.com/en/agent/chat/commands",
+        "https://cursor.com/docs/reference/ignore-file",
+        "https://cursor.com/docs/reference/plugins",
+        "https://cursor.com/docs/hooks"
+      ]
+    },
+    "capabilities": [
+      {
+        "surface": "cursorEditor",
+        "scopes": [
+          "project",
+          "user"
+        ],
+        "kinds": [
+          "subagent",
+          "hook"
+        ]
+      },
+      {
+        "surface": "cursorCLI",
+        "scopes": [
+          "project",
+          "user"
+        ],
+        "kinds": [
+          "subagent",
+          "hook"
+        ]
+      },
+      {
+        "surface": "cursorEditor",
+        "scopes": [
+          "project"
+        ],
+        "kinds": [
+          "command",
+          "ignore",
+          "plugin"
+        ]
+      },
+      {
+        "surface": "cursorCloud",
+        "scopes": [
+          "project"
+        ],
+        "kinds": [
+          "hook"
+        ]
+      }
+    ]
+  },
+  "macOSApplication": {
+    "bundleId": "com.todesktop.230313mzl4w4u92",
+    "versionEvidence": {
+      "path": "Contents/Info.plist",
+      "key": "CFBundleShortVersionString"
+    }
+  },
+  "notes": [
+    "User rules serve projects under HOME and take effect in a new or reloaded session.",
+    "The bundle version describes the editor launcher. Agent CLI version evidence is independent.",
+    "The Cursor Cloud hook evidence covers project scope.",
+    "Project host-mode plugins register a catalog ID or locked Git bundle in .cursor/settings.json. User bundles use ~/.cursor/plugins/local/ with a checkout receipt."
+  ],
+  "nativeLocations": [
+    {
+      "route": "cursorAgent.project",
+      "scope": "project",
+      "location": {
+        "path": ".cursor/agents"
+      },
+      "documentFormat": "markdown"
+    },
+    {
+      "route": "cursorAgent.user",
+      "scope": "user",
+      "location": {
+        "path": "~/.cursor/agents"
+      },
+      "documentFormat": "markdown"
+    },
+    {
+      "route": "cursor.hooks.project",
+      "scope": "project",
+      "location": {
+        "path": ".cursor/hooks.json"
+      },
+      "documentFormat": "json"
+    },
+    {
+      "route": "cursor.hooks.user",
+      "scope": "user",
+      "location": {
+        "path": "~/.cursor/hooks.json"
+      },
+      "documentFormat": "json"
+    },
+    {
+      "route": "cursorCommand.project",
+      "scope": "project",
+      "location": {
+        "path": ".cursor/commands"
+      },
+      "documentFormat": "markdown"
+    },
+    {
+      "route": "cursor.ignore.project",
+      "scope": "project",
+      "location": {
+        "path": ".cursorignore"
+      },
+      "documentFormat": "text"
+    },
+    {
+      "route": "cursor.settings.project",
+      "scope": "project",
+      "location": {
+        "path": ".cursor/settings.json"
+      },
+      "documentFormat": "jsonc-trailing-commas"
+    }
+  ]
+}
