@@ -9,8 +9,8 @@ contract.
 ## Commands
 
 Each command's `--help` describes its arguments and options. The root `--help` groups commands by
-purpose. Groups open help by default. `facet usage` and `facet credentials cli alias` run their
-default subcommands and accept those subcommands' options.
+purpose. Groups open help by default. `facet usage` runs its default subcommand and accepts its
+options.
 
 `facet --version` prints `facet X.Y.Z`. It is available on the root command, and the executable
 version lives in `Sources/CLI/EntryPoint.swift`.
@@ -30,7 +30,6 @@ facet toolchain untrust [--json]
 facet audit [--scope project|user] [--file <path> | --agent <agent>…] [--ci] [--format markdown|json|sarif]
 facet audit --file <path> --strip [--scope project|user] [--apply]
 facet manifest [inspect] [--scope project|user] [--json]
-facet manifest migrate [--scope project|user] [--dry-run] [--json]
 facet lifecycle list [--scope project|user] [--json]
 facet lifecycle validate [--scope project|user] [--json]
 facet lifecycle init [--scope project|user] [--force] [--apply [--reviewed-digest <digest> [--reviewed-original-digest <digest>]]] [--json]
@@ -129,12 +128,9 @@ facet policy status [--scope project|user] [--json]
 facet credentials status [provider] [--domain cli|app] [--json]
 facet credentials doctor [provider] [--json]
 facet credentials cli login <provider> <profile> [--json]
-facet credentials cli exec <provider> <profile> [--workdir <dir>] [--dry-run] [--json] -- <command...>
+facet credentials cli list [<provider>] [--json]
+facet credentials cli cooldown <provider> <profile> --for <duration> [--reason <tag>] [--json]
 facet credentials cli remove <provider> <profile> --yes [--json]
-facet credentials cli alias [list] [--json]
-facet credentials cli alias init <bash|zsh>
-facet credentials cli alias sync [--json]
-facet credentials cli alias resolve <alias> [--json]
 facet credentials app save <provider> <profile> [--force] [--hint <text>] [--json]
 facet credentials app use <provider> <profile> [--reload] [--json]
 facet credentials app rollback <provider> [--reload] [--json]
@@ -164,7 +160,6 @@ facet usage ingest <provider> <profile> [--domain cli|app] [--json]
 | `--replace`                | Take over target files that Facet did not generate.                                                                                                                                                                                   | `instruction add`, `instruction update --apply`                                                                                          |
 | `--declared-only`          | Show only host plugins declared in the selected scope.                                                                                                                                                                                | `plugin list`                                                                                                                            |
 | `--sync-plugins`           | Synchronize vendor plugins after static installation or include them in the preview.                                                                                                                                                  | `install`                                                                                                                                |
-| `--dry-run`                | Preview plugin declaration changes without writing.                                                                                                                                                                                   | `manifest migrate`                                                                                                                       |
 | `--dry-run`                | Preview locked restoration and stale deployment cleanup.                                                                                                                                                                              | `install`                                                                                                                                |
 | `--check`                  | Compare workspace state against the lockfile in read-only mode. Exit 0 if converged or 1 on drift, pending work, or blockers.                                                                                                         | `install`                                                                                                                                |
 | `--skip-toolchains`        | Skip toolchain provisioning. Fail if an active asset declares a `requires` dependency on a missing or unverified toolchain.                                                                                                           | `install`                                                                                                                                |
@@ -472,20 +467,7 @@ domain failures include path, line, UTF-8 byte column, severity and stable diagn
 stderr; related locations follow when available. Invalid arguments exit 64. See the
 [dump contract](ManifestDump.md) for encoding and schema ownership.
 
-`facet manifest inspect` is the explicit form of `facet manifest`. Use
-`facet manifest migrate --dry-run` to count plugin declarations that need migration in the selected
-scope. Remove `--dry-run` to validate and atomically write the changes to `facet.yaml`. Migration
-preserves comments, quoting and group structure. It marks host registrations and supported user
-extensions with `mode: host` and makes implicit bundle expansion explicit with `mode: components`. A
-second run leaves the migrated file unchanged.
-
-A standalone Claude Code bundle needs a matching entry in `.claude-plugin/marketplace.json`. Without
-a verified match, migration exits 1 and leaves the manifest and ownership records intact. Add the
-mapping or review the bundle members and select `mode: components` before retrying.
-
-With `--json`, `kind: "manifestMigrate"` reports the absolute manifest `path`, `scope`, `dryRun`,
-the number of affected declarations in `changes`, and `changed` (true when that count is positive,
-including in previews).
+`facet manifest inspect` is the explicit form of `facet manifest`.
 
 ## Components
 
@@ -740,54 +722,29 @@ login remains unverified. CLI availability combines account directory readiness 
 Linux the combined report marks the app section unsupported. An explicit app-domain query fails with
 status `unsupported` and exit 1.
 
-`credentials doctor` checks CLI storage, provider-specific authentication, leases and aliases. On
-macOS it also checks the app index, pending switches and credential metadata. Each section has
-checks with `item`, `status` (`ok`, `warning` or `error`) and `message`. An uninitialized CLI root
-is an error. A completed report with errors has `ok: false` and exits 1. Both commands read local
-state without running providers or recovering transactions.
+`credentials doctor` checks CLI storage, provider-specific authentication, leases and shared
+configuration. On macOS it also checks the app index, pending switches and credential metadata. Each
+section has checks with `item`, `status` (`ok`, `warning` or `error`) and `message`. An
+uninitialized CLI root is an error. A completed report with errors has `ok: false` and exits 1. Both
+commands read local state without running providers or recovering transactions.
 
 ### CLI profiles
 
-The CLI credential root is `$XDG_DATA_HOME/kagome/credentials/cli`, defaulting to
-`~/.local/share/kagome/credentials/cli`. An absolute `KAGOME_CREDENTIALS_DIR` overrides the CLI
-root. It must be physically disjoint from the app root. The private root contains
-`profiles/<provider>/<profile>/`, `leases/`, `bin/`, `state.json`, `.cli.lock` and
-`usage-snapshots.json`. Private directories use mode 0700 and state files use 0600. Both domains
-keep credentials and quota outside project declarations and locks.
+CLI storage defaults to `~/.local/share/kagome/credentials/cli` under the resolved data root. An
+absolute `KAGOME_CREDENTIALS_DIR` selects a separate root. It holds
+`profiles/<provider>/<profile>/`, `leases/`, `state.json`, `.cli.lock` and `usage-snapshots.json`.
+Private directories use mode 0700 and state files use 0600. Both domains keep credentials and quota
+outside project state.
 
-`login` runs the native provider interactively and registers a profile after it writes provider
-authentication. With `--json`, provider stdout goes to stderr so stdout holds the action report.
-Login and confirmed removal reconcile aliases. If reconciliation fails after the profile changed,
-fix the directory and run `facet credentials cli alias sync`. CLI removal deletes the isolated
-account and registration and preserves saved app logins.
+`facet credentials cli login <provider> <profile>` registers a profile after native authentication
+is written. With `--json`, provider stdout goes to stderr. Login and `remove --yes` (also available
+as `logout --yes`) require an exclusive profile lease. Removal deletes the account before its
+registration and preserves shared files.
 
-`exec` requires a provider, a registered profile and a command after `--`. A live launch requires a
-free profile lease. All arguments after `--` belong to the child, including `--help`, `--version`
-and `--json`. `--workdir` selects its working directory. Codex uses a private `CODEX_HOME` and file
-credential storage, Claude uses `CLAUDE_CONFIG_DIR`, and Antigravity uses a private HOME and
-`GEMINI_HOME` with file token storage. Other inherited variables can still reach the command. Run
-only trusted commands.
-
-`--dry-run` previews the executable, account directory, working directory, environment overrides and
-variable names to unset. Previewing leaves last use unchanged. Live execution and alias invocations
-pass through child streams, including ACP traffic. Aliases and human-mode launches report the
-selected profile on stderr. With `exec --json`, Facet suppresses the notice and reports launch
-errors as JSON. The child controls its own output.
-
-```sh
-facet credentials cli login codex work
-eval "$(facet credentials cli alias init zsh)"
-facet credentials cli alias resolve codex-work --json
-codex-work --help
-facet credentials cli exec codex work -- codex
-```
-
-`alias init bash` and `alias init zsh` print shell code that adds the alias directory to PATH once
-when either `KAGOME_CREDENTIALS_DIR` or `HOME` is set and nonempty. `alias list` shows expected
-`<provider>-<profile>` names, installed links, missing entries, stale managed links and paths
-occupied by foreign items. `alias sync` installs expected links to the executable and removes stale
-managed links. Foreign items are preserved. Bare provider names continue to use the native login.
-`alias resolve` previews the launch for a registered profile alias without running the provider.
+`facet credentials cli list [<provider>]` shows registered CLI profiles. Use
+`facet credentials cli cooldown <provider> <profile> --for <duration>` to mark a profile unavailable
+until the cooldown expires. An optional `--reason` records a reason tag. Use
+[kago](https://github.com/kagome-sh/kago) to run agents with registered profiles.
 
 ### App logins on macOS
 
@@ -830,8 +787,10 @@ facet usage codex --profile work --domain cli --latest
 facet usage --cached --json
 ```
 
-The [SwiftBar example](../../Examples/swiftbar-agents.10s.sh) requires `jq`. It polls status and
-cached usage every ten seconds. Refresh and switch login run when selected in the menu.
+The
+[SwiftBar example](https://github.com/kagome-sh/facet/blob/master/Examples/swiftbar-facet.10s.sh)
+requires `jq`. It polls status and cached usage every ten seconds. Refresh and switch login run when
+selected in the menu.
 
 ### Account JSON reports
 
@@ -843,10 +802,8 @@ handles and the inherited environment.
 | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [Profiles](Schemas/credentials.schema.json)                | Version 1 `credentialStatus` contains the selected `app` and/or `cli` sections with `profiles`. App also contains `supported` and `providers`.                                                                      |
 | [Credential checks](Schemas/credential-doctor.schema.json) | Version 1 `credentialDoctor` contains `ok` and both sections with `supported` and `checks`.                                                                                                                         |
-| [Aliases](Schemas/credential-aliases.schema.json)          | Version 1 `credentialAliases` lists `expected`, `installed`, `missing`, `stale` and `conflicts`.                                                                                                                    |
-| [Launch plan](Schemas/credential-launch.schema.json)       | Version 1 `credentialLaunch` contains `provider`, `profile`, optional `alias`, `executablePath`, `accountDirectory`, `workdir`, `env` and `unsetEnv`.                                                               |
 | [Usage](Schemas/usage.schema.json)                         | Version 1 `usage` contains `profiles` with domain, provider, profile, capabilities, quota buckets and optional plan and local metrics. Buckets are ordered by ID and distinguish measurement, source and freshness. |
-| [Action](Schemas/account-action.schema.json)               | Version 1 `credentialAction` or `usageAction` contains the action, success outcome and applicable provider, profile or domain. Alias sync includes `aliases`. Ingest omits domain when inferred.                    |
+| [Action](Schemas/account-action.schema.json)               | Version 1 `credentialAction` or `usageAction` contains the action, success outcome and applicable provider, profile or domain. Ingest omits domain when inferred.                                                   |
 | [Failure](Schemas/account-error.schema.json)               | Version 1 `accountError` on stderr contains exit `code`, sanitized `message` and optional `status`.                                                                                                                 |
 
 With `--latest`, each usage row includes `refresh.status` (`succeeded`, `failed`, `unavailable` or
@@ -854,10 +811,9 @@ With `--latest`, each usage row includes `refresh.status` (`succeeded`, `failed`
 `refresh.error` message. The completed report goes to stdout even when an attempted refresh fails.
 
 With `--json`, parser and operation failures use the failure schema. A completed doctor report
-remains on stdout. Child failures retain the child status and streams. App transaction statuses
-include `conflict`, `rolled-back`, `recovery-required`, `uncertain-persistence`, `cleanup-failed`
-and `applied-relaunch-failed`. The latter means the login changed and the app needs reopening.
-`alias-sync-failed` indicates a committed CLI profile change.
+remains on stdout. App transaction statuses include `conflict`, `rolled-back`, `recovery-required`,
+`uncertain-persistence`, `cleanup-failed` and `applied-relaunch-failed`. The latter means the login
+changed and the app needs reopening.
 
 ## Download Cache
 
@@ -870,7 +826,7 @@ to remove the selected entries. Each invocation checks the current inventory. A 
 entry can survive cleanup. The result lists skipped entries, failures and actual reclaimed bytes.
 Partial failure returns a nonzero status and leaves completed removals in place.
 
-The user cache is shared across projects. Set `KAGOME_CACHE_DIR` to select its root. Frozen
+The user cache is shared across projects. Set `KAGOME_CACHE_HOME` to select its root. Frozen
 deployment state and its required recovery contents stay with the owning scope.
 
 ## Packages, Catalogs and Bundles
@@ -1373,10 +1329,10 @@ edits. If you edit a managed file in place, update its source and refresh the de
 ## Output and Exit Status
 
 Human-readable stdout is the default. Interactive `lifecycle trust --apply` prompts for
-confirmation. Provider login and launched commands can also be interactive. Credential removal
-requires explicit confirmation with `--yes`. Only `update --apply` writes an update. Diagnostics and
-recovery notices go to stderr. Human paths are project-relative inside the project in project scope,
-`~/…` under HOME, and absolute otherwise. Local source IDs abbreviate HOME, for example
+confirmation. Provider login can also be interactive. Credential removal requires explicit
+confirmation with `--yes`. Only `update --apply` writes an update. Diagnostics and recovery notices
+go to stderr. Human paths are project-relative inside the project in project scope, `~/…` under
+HOME, and absolute otherwise. Local source IDs abbreviate HOME, for example
 `local:~/Developer/team-rules`. Installed skill listings use the same path rules. JSON retains full
 revisions, hashes, and absolute paths.
 
@@ -1413,12 +1369,11 @@ A declared ChatGPT prompt without locked sections retains the diagnostic
 and visibly escapes other control characters. ChatGPT render also preserves line breaks and the
 append file's final newline behavior; only diagnostics go to stderr.
 
-| Code                           | Meaning                                                                                                                                                                                                                                                            |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `0`                            | Success, including unblocked install previews, converged install checks, and doctor warnings                                                                                                                                                                       |
-| `1`                            | Operation failure, a blocked install or unconverged install check, an `explain` report with conflicts, a failed live quota refresh, a plugin report with `ok: false` (including a refused removal preview), or a completed doctor report containing an error check |
-| Child status or `128 + signal` | Live credential execution and profile aliases                                                                                                                                                                                                                      |
-| `64`                           | Invalid usage, including unknown commands, options, or invalid option combinations                                                                                                                                                                                 |
+| Code | Meaning                                                                                                                                                                                                                                                            |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `0`  | Success, including unblocked install previews, converged install checks, and doctor warnings                                                                                                                                                                       |
+| `1`  | Operation failure, a blocked install or unconverged install check, an `explain` report with conflicts, a failed live quota refresh, a plugin report with `ok: false` (including a refused removal preview), or a completed doctor report containing an error check |
+| `64` | Invalid usage, including unknown commands, options, or invalid option combinations                                                                                                                                                                                 |
 
 The credentials and usage groups and source credential diagnostics sanitize errors and omit supplied
 arguments, even with a misplaced `--`. Elsewhere, unknown commands and subcommands report
@@ -1453,7 +1408,6 @@ version. Diagnostic IDs are core-defined strings, not a closed enum.
 
 | Command                                                                    | Schema                                                                  | Required root fields                                                                                                                                                                               |
 | -------------------------------------------------------------------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `manifest migrate --json`                                                  | [Manifest migration](Schemas/manifest-migrate.schema.json)              | `schemaVersion`, `kind: "manifestMigrate"`, `scope`, `dryRun`, `changed`, `changes`, `path`                                                                                                        |
 | `manifest --json`                                                          | [Manifest dump contract](ManifestDump.md)                               | Producer-owned manifest object                                                                                                                                                                     |
 | `skill list --json`                                                        | [Installed list](Schemas/installed-list.schema.json)                    | `schemaVersion`, `kind: "installed"`, `scope`, `skills`                                                                                                                                            |
 | `skill list <source> --json`                                               | [Source list](Schemas/source-list.schema.json)                          | `schemaVersion`, `kind: "source"`, `scope`, `source`, `skills`                                                                                                                                     |

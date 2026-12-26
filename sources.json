@@ -3,35 +3,35 @@
   "files": [
     {
       "repository": "kagome-sh/.github",
-      "revision": "3c4dc50fd48720f2b074a88080753cebecf1bf4e",
+      "revision": "851761a1f6bdf0fdac3f6db2d20c67cd87288707",
       "path": "profile/catalog.json",
       "file": "sources/standard/profile/catalog.json",
       "sha256": "c74ce110ab7757f1e693bb38fd062ccdf70f5598ca68e0f26db6c229563bef3c"
     },
     {
       "repository": "kagome-sh/.github",
-      "revision": "3c4dc50fd48720f2b074a88080753cebecf1bf4e",
+      "revision": "851761a1f6bdf0fdac3f6db2d20c67cd87288707",
       "path": "profile/assets/icon.png",
       "file": "sources/standard/profile/assets/icon.png",
       "sha256": "58981839dd6ad3f2c1f5ed4273a64563d95f29925b210c338e76216238a73825"
     },
     {
       "repository": "kagome-sh/.github",
-      "revision": "3c4dc50fd48720f2b074a88080753cebecf1bf4e",
+      "revision": "851761a1f6bdf0fdac3f6db2d20c67cd87288707",
       "path": "DESIGN.md",
       "file": "sources/standard/DESIGN.md",
       "sha256": "9edf66c852d347468c03b44f411fd63eb69f159dc8c826c3e3c7740827add9f8"
     },
     {
       "repository": "kagome-sh/.github",
-      "revision": "3c4dc50fd48720f2b074a88080753cebecf1bf4e",
+      "revision": "851761a1f6bdf0fdac3f6db2d20c67cd87288707",
       "path": ".github/design/fonts/GoogleSansCode[MONO,wght].ttf",
       "file": "sources/standard/.github/design/fonts/GoogleSansCode[MONO,wght].ttf",
       "sha256": "74642762fae66d5883077794a763e1086394b8cb72f2623e456e06359dc5c64b"
     },
     {
       "repository": "kagome-sh/.github",
-      "revision": "3c4dc50fd48720f2b074a88080753cebecf1bf4e",
+      "revision": "851761a1f6bdf0fdac3f6db2d20c67cd87288707",
       "path": ".github/design/fonts/GoogleSansCode[MONO,wght].ttf",
       "file": "sources/standard/.github/design/fonts/GoogleSansCode[MONO,wght].woff2",
       "sha256": "ed98cac89efbca1e09b896baf1a48dd95f9feacfa7118d59efa1ad2ab692b924",
@@ -39,7 +39,7 @@
     },
     {
       "repository": "kagome-sh/.github",
-      "revision": "3c4dc50fd48720f2b074a88080753cebecf1bf4e",
+      "revision": "851761a1f6bdf0fdac3f6db2d20c67cd87288707",
       "path": ".github/design/fonts/OFL.txt",
       "file": "sources/standard/.github/design/fonts/OFL.txt",
       "sha256": "58d145732eea7ee61940a7eccecad160772b8621171b69b62183a5c7eb967740",
@@ -48,7 +48,7 @@
     },
     {
       "repository": "kagome-sh/.github",
-      "revision": "3c4dc50fd48720f2b074a88080753cebecf1bf4e",
+      "revision": "851761a1f6bdf0fdac3f6db2d20c67cd87288707",
       "path": "LICENSE",
       "file": "sources/standard/LICENSE",
       "sha256": "e5161d00bc83bb836971bd3db25271351663b8aa8928eb1b15b58f3c47ccdbeb"
