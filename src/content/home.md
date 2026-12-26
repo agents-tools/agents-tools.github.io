@@ -39,7 +39,7 @@ the resolved configuration in `facet.lock`, and restores it across supported age
 facet update
 facet update --apply
 facet install
-facet install --check
+facet install --dry-run
 facet doctor
 ```
 

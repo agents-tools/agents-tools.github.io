@@ -18,15 +18,12 @@ version lives in `Sources/CLI/EntryPoint.swift`.
 ### Workspace
 
 ```text
-facet install [--scope project|user] [--pure] [--offline] [--sync-plugins] [--dry-run | --check] [--skip-toolchains | --toolchains-only] [--install-toolchains] [--json] [--binding NAME=ENV_VAR]
+facet install [--scope project|user] [--pure] [--offline] [--sync-plugins] [--dry-run] [--json] [--binding NAME=ENV_VAR]
 facet update [--scope project|user] [--apply | --json] [--binding NAME=ENV_VAR] [--replace] [--changing-access]
 facet explain [--root <dir>] [--pure] [--json]
-facet doctor [--scope project|user] [--agent <agent>…] [--root <dir>…] [--pure] [--ci] [--probe <absolute-path>]… [--require-organization-policy] [--json]
+facet doctor [--scope project|user] [--agent <agent>…] [--root <dir>…] [--pure] [--ci] [--require-organization-policy] [--json]
 facet doctor --source <selector> [--scope project|user] [--validate] [--json]
 facet doctor --host <host[:port]> [--json]
-facet toolchain list [--scope project|user] [--pure] [--json]
-facet toolchain trust [--apply [--reviewed-digest <digest>]] [--json]
-facet toolchain untrust [--json]
 facet audit [--scope project|user] [--file <path> | --agent <agent>…] [--ci] [--format markdown|json|sarif]
 facet audit --file <path> --strip [--scope project|user] [--apply]
 facet manifest [inspect] [--scope project|user] [--json]
@@ -152,7 +149,7 @@ facet usage ingest <provider> <profile> [--domain cli|app] [--json]
 | `--path <subdir>`          | Search this subdirectory of the source.                                                                                                                                                                                               | Both kinds' `add` and `list <source>`                                                                                                    |
 | `--full-depth`             | Discover recursively beyond conventional skill directories                                                                                                                                                                            | `skill add`, `skill list <source>`                                                                                                       |
 | `--mode link\|copy\|edit`  | How to install: link (default), copy, or edit (a live link to a local source).                                                                                                                                                        | `skill add`                                                                                                                              |
-| `--pure`                   | Ignore personal profiles and the local overlay. Has no effect in user scope.                                                                                                                                                          | `explain`, `install`, workspace `doctor`, `toolchain list`, `plugin list`, `plugin sync`                                                 |
+| `--pure`                   | Ignore personal profiles and the local overlay. Has no effect in user scope.                                                                                                                                                          | `explain`, `install`, workspace `doctor`, `plugin list`, `plugin sync`                                                                   |
 | `--offline`                | Use local or cached content for acquisition and skip host commands that require remote content.                                                                                                                                       | `install`, `plugin sync`                                                                                                                 |
 | `--local`                  | Edit the primary checkout's `facet.local.yaml`. Requires project scope.                                                                                                                                                               | `skill add`, `skill remove`, `plugin add`, `plugin remove`                                                                               |
 | `--root <dir>`             | Inspect one project directory. Defaults to the current directory.                                                                                                                                                                     | `explain`                                                                                                                                |
@@ -161,11 +158,6 @@ facet usage ingest <provider> <profile> [--domain cli|app] [--json]
 | `--declared-only`          | Show only host plugins declared in the selected scope.                                                                                                                                                                                | `plugin list`                                                                                                                            |
 | `--sync-plugins`           | Synchronize vendor plugins after static installation or include them in the preview.                                                                                                                                                  | `install`                                                                                                                                |
 | `--dry-run`                | Preview locked restoration and stale deployment cleanup.                                                                                                                                                                              | `install`                                                                                                                                |
-| `--check`                  | Compare workspace state against the lockfile in read-only mode. Exit 0 if converged or 1 on drift, pending work, or blockers.                                                                                                         | `install`                                                                                                                                |
-| `--skip-toolchains`        | Skip toolchain provisioning. Fail if an active asset declares a `requires` dependency on a missing or unverified toolchain.                                                                                                           | `install`                                                                                                                                |
-| `--toolchains-only`        | Select toolchains without restoring assets.                                                                                                                                                                                           | `install`                                                                                                                                |
-| `--install-toolchains`     | Install missing or drifted managed project toolchain binaries with one-time authorization. Use `facet toolchain trust --apply` to grant persistent trust.                                                                             | `install`                                                                                                                                |
-| `--probe <absolute-path>`  | Request a known client's version. Repeat for several paths.                                                                                                                                                                           | Workspace `doctor`                                                                                                                       |
 | `--dry-run`                | Preview the declaration and any host changes without writing files or running host commands.                                                                                                                                          | `plugin add`, `plugin remove`                                                                                                            |
 | `--no-sync`                | Write the declaration without synchronizing host state. Combine with `--dry-run` to preview only the declaration.                                                                                                                     | `plugin add`                                                                                                                             |
 | `--disable`, `--uninstall` | Apply the selected host cleanup before changing the declaration. Choose at most one.                                                                                                                                                  | `plugin remove`                                                                                                                          |
@@ -193,10 +185,9 @@ Unsupported options are usage errors.
 ## Explain and Personal Declarations
 
 Run `facet explain` in a project or `facet explain --root <dir>` from elsewhere to inspect effective
-layers, personal overlays, profiles, and toolchains. Use `--json` for the structured report. The
-output shows the checkout root, the primary root for a linked worktree, the repository manifest's
-presence and the local overlay path and status. Use `facet explain --pure` to see only repository
-declarations.
+layers, personal overlays, and profiles. Use `--json` for the structured report. The output shows
+the checkout root, the primary root for a linked worktree, the repository manifest's presence and
+the local overlay path and status. Use `facet explain --pure` to see only repository declarations.
 
 In a Git checkout, the effective declaration combines `facet.yaml`, matching profiles from
 `~/.config/kagome/facet.yaml` and the primary checkout's `facet.local.yaml`. See the
@@ -228,9 +219,8 @@ printed. Warnings alone exit 0.
 `active`, `absent`, `ignored` or `invalid`. Each profile includes `name`, `matched`, `disabled` and
 `clauses`. Each clause has a zero-based `index`, `matched` and `predicates`. Predicates report `key`
 (including the `not.` prefix), `pattern`, `matched` and, when available, `value` and `remoteName`.
-Each component has `kind`, `name`, `agents`, `provenance` and `owners`. Each toolchain has an ID,
-provider, owner, provenance, status and trust. `disableToolchains` marks opt-outs as `disabled`. The
-`resolution` field identifies overrides. Warnings and conflicts are arrays of messages.
+Each component has `kind`, `name`, `agents`, `provenance` and `owners`. The `resolution` field
+identifies overrides. Warnings and conflicts are arrays of messages.
 
 Use `--local` on skill and plugin additions and removals to edit personal declarations. The command
 prints the absolute path of the edited manifest. In a linked worktree the declaration lives in the
@@ -1115,36 +1105,16 @@ prints `Take over <path>, which Facet did not generate` and its diff. Instructio
 target diffs before its completion lines, and
 `Left <path> in place because it differs from its generated version` for an edited target it keeps.
 
-`update` previews toolchain pin additions, changes, and removals. When a pin requires authorization
-or provider resolution, the preview reports it as pending without running a provider or writing the
-lock. `update --apply` resolves repository toolchain pins under the current trust and policy, then
-publishes them with the portable asset lock. Asset-only commands preserve toolchain pins. Removing a
-toolchain declaration drops its portable pin. Personal pins live in checkout state.
+`install` restores locked components and file-based plugins in one transaction. Applying restoration
+runs eligible lifecycle actions around publication. Offline installation requires local or cached
+content and compatible remote pins. Use `--pure` to select repository declarations while preserving
+existing personal deployments.
 
-`install` reconciles authorized toolchains before restoring locked components and file-based plugins
-in one transaction. Applying asset restoration runs the eligible administrator, user, and project
-package lifecycle actions around publication. Personal toolchains carry user authority. Managed
-repository toolchains require workspace trust or `--install-toolchains` for the current invocation.
-External tools are observed. Offline installation requires matching pins and verified local
-evidence. Use `--pure` to select repository declarations while preserving existing personal
-deployments.
-
-Use `--dry-run` for a read-only restoration preview. Pending work still exits 0 when restoration is
-unblocked. `--check` compares workspace state against the lockfile without writing files. It exits 0
-when selected toolchains, deployments, pins, retention, cleanup, and any requested vendor plugin
-sync are converged. Drift, pending work, and blockers cause the check to exit 1. Both modes leave
-pending recovery untouched. Run `facet install` in the affected scope to recover and restore.
-
-Choose either `--dry-run` or `--check`. `--skip-toolchains` skips provisioning and fails if an
-active asset declares a `requires` dependency on a missing or unverified toolchain. It conflicts
-with `--toolchains-only` and `--install-toolchains`. `--toolchains-only` selects the runtime stage
-and conflicts with `--sync-plugins`. Lifecycle actions stay inert during `--dry-run`, `--check`, and
-`--toolchains-only`.
-
-`facet install --sync-plugins` synchronizes vendor plugins after static publication. With
-`--dry-run`, it reports the vendor work in the same preview. With `--check`, pending vendor work
-prevents convergence. If synchronization fails after publication, the static files stay committed
-and the command reports the partial result with exit 1.
+Use `--dry-run` for a read-only restoration preview. Pending recovery blocks the preview; run
+`facet install` in the affected scope to recover and restore. Lifecycle actions do not run during a
+preview. `facet install --sync-plugins` synchronizes vendor plugins after static publication; with
+`--dry-run`, it reports the vendor work in the same preview. If synchronization fails after
+publication, the static files stay committed and the command reports the partial result with exit 1.
 
 With a valid lock, top-level `install` and `update --apply` prune stale managed deployments in the
 current checkout. Cleanup removes unchanged entries or owned regions that the desired state no
@@ -1169,34 +1139,10 @@ applied, committed with a later failure, or recovery required. A committed outco
 inspection with `facet doctor` in the same scope; recovery requires an applying operation in the
 same scope. Concurrent external edits can invalidate a preparation and remain untouched.
 
-## Toolchains and Workspace Trust
-
-`toolchain list` reports effective declarations, provider guarantees, owners, authorization, and the
-selected locks. The JSON `locked` field uses the current portable lock for repository and user-scope
-toolchains and compatible checkout pins for personal project toolchains. A different checkout
-receipt appears in `applied`. Use `--scope user` to inspect user declarations and `--pure` to select
-repository intent.
-
-Run `facet toolchain trust` to review the project's toolchain manifest digest, which binds the
-physical checkout, toolchain declarations, and locked pins. Then run
-`facet toolchain trust --apply --reviewed-digest <digest>` with the digest from the review.
-Interactive `--apply` can prompt for approval. JSON apply requires the digest. A changed
-declaration, pin, or checkout requires a fresh review. Reports show HTTP and HTTPS origins and
-redact version arguments. The reviewed digest binds the complete declaration and lock values. Trust
-grants provisioning authority for a subsequent installation. External binaries remain observe-only.
-`toolchain untrust` revokes the grant.
-
 ## Doctor and State
 
-Doctor inspects locked skills, instructions, other managed deployments and runtime toolchains from
-one read generation. The default audit uses local evidence and leaves pending recovery untouched. It
-reports missing prerequisites, unverified toolchains, disabled opt-outs, PATH shadowing, and
-differences between observed CLI and desktop versions.
-
-Repeat `--probe <absolute-path>` to request bounded version queries of exact known client
-executables. Project-local programs, credential aliases and shadowed candidates are excluded.
-Refused or failed probes exit 1. Relative paths and combinations with `--source` or `--host`
-exit 64.
+Doctor inspects locked skills, instructions and other managed deployments from one read generation.
+The default audit uses local evidence and leaves pending recovery untouched.
 
 The following checks are warnings by default. With `--ci` they become errors, set `ok` to `false`
 and cause exit status 1.
@@ -1209,13 +1155,12 @@ and cause exit status 1.
 | `stale-managed-entry`, `stale-managed-region`         | A managed entry or region remains after its removal from the lock.             |
 | `drifted-orphan`                                      | Cleanup preserved a modified skill, file or region.                            |
 | `source-replay-unverified`                            | Local evidence is insufficient to verify the reported deployment path.         |
-| `missing-prerequisite`, `unverified-toolchain`        | A runtime prerequisite is missing or its evidence is insufficient.             |
 
 An `unmanaged-broken-link` remains a warning under `--ci`. An available upstream update alone
 remains informational. Warnings alone exit 0. The passive audit evaluates local source and
-organization policy evidence. Blocking findings, including toolchain denials, fail the audit.
-Missing passive evidence, such as an uncached remote parent policy, is reported as
-`policy-unverified`. Both `--ci` and `--require-organization-policy` treat that finding as an error.
+organization policy evidence. Blocking policy findings fail the audit. Missing passive evidence,
+such as an uncached remote parent policy, is reported as `policy-unverified`. Both `--ci` and
+`--require-organization-policy` treat that finding as an error.
 
 `--root` audits every managed kind and accepts multiple directories, either after one option or
 repeated. Each root is an explicit project directory; `--root` cannot combine with user scope. A
@@ -1369,11 +1314,11 @@ A declared ChatGPT prompt without locked sections retains the diagnostic
 and visibly escapes other control characters. ChatGPT render also preserves line breaks and the
 append file's final newline behavior; only diagnostics go to stderr.
 
-| Code | Meaning                                                                                                                                                                                                                                                            |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `0`  | Success, including unblocked install previews, converged install checks, and doctor warnings                                                                                                                                                                       |
-| `1`  | Operation failure, a blocked install or unconverged install check, an `explain` report with conflicts, a failed live quota refresh, a plugin report with `ok: false` (including a refused removal preview), or a completed doctor report containing an error check |
-| `64` | Invalid usage, including unknown commands, options, or invalid option combinations                                                                                                                                                                                 |
+| Code | Meaning                                                                                                                                                                                                                               |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `0`  | Success, including unblocked install previews and doctor warnings                                                                                                                                                                     |
+| `1`  | Operation failure, a blocked install, an `explain` report with conflicts, a failed live quota refresh, a plugin report with `ok: false` (including a refused removal preview), or a completed doctor report containing an error check |
+| `64` | Invalid usage, including unknown commands, options, or invalid option combinations                                                                                                                                                    |
 
 The credentials and usage groups and source credential diagnostics sanitize errors and omit supplied
 arguments, even with a misplaced `--`. Elsewhere, unknown commands and subcommands report
@@ -1406,38 +1351,37 @@ standard base64. Missing `before` or `after` means that entry is absent, distinc
 or directory. Clients should ignore unknown properties; incompatible changes require a new schema
 version. Diagnostic IDs are core-defined strings, not a closed enum.
 
-| Command                                                                    | Schema                                                                  | Required root fields                                                                                                                                                                               |
-| -------------------------------------------------------------------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `manifest --json`                                                          | [Manifest dump contract](ManifestDump.md)                               | Producer-owned manifest object                                                                                                                                                                     |
-| `skill list --json`                                                        | [Installed list](Schemas/installed-list.schema.json)                    | `schemaVersion`, `kind: "installed"`, `scope`, `skills`                                                                                                                                            |
-| `skill list <source> --json`                                               | [Source list](Schemas/source-list.schema.json)                          | `schemaVersion`, `kind: "source"`, `scope`, `source`, `skills`                                                                                                                                     |
-| `update --json`, `skill update --json`                                     | [Update](Schemas/update.schema.json)                                    | `schemaVersion`, `scope`, `changed`, `skills`; top-level update also emits `instructions`, `components`, and any effective `toolchains` and `toolchainChanges`                                     |
-| `instruction list --json`                                                  | [Managed instructions](Schemas/instructions-installed-list.schema.json) | `schemaVersion`, `kind: "installed"`, `scope`, `sections`, `targets`, `prompts`                                                                                                                    |
-| `instruction list <source> --json`                                         | [Instruction source](Schemas/instructions-source-list.schema.json)      | `schemaVersion`, `kind: "source"`, `scope`, `source`, `sections`                                                                                                                                   |
-| `instruction update --json`                                                | [Instruction update](Schemas/instructions-update.schema.json)           | `schemaVersion`, `scope`, `changed`, `instructions`                                                                                                                                                |
-| `instruction export --json`                                                | [Instruction export](Schemas/instructions-export.schema.json)           | `schemaVersion`, `scopes`                                                                                                                                                                          |
-| `lifecycle … --json`                                                       | [Lifecycle reports](Schemas/lifecycle.schema.json)                      | `schemaVersion`, `kind` and fields for each command                                                                                                                                                |
-| `explain --json`                                                           | [Explain](Schemas/explain.schema.json)                                  | `schemaVersion`, `kind: "explain"`, `checkoutRoot`, `pure`, `repositoryManifestPresent`, `localOverlayPath`, `localOverlayStatus`, `profiles`, `components`, `toolchains`, `warnings`, `conflicts` |
-| `install --json`                                                           | [Install](Schemas/install.schema.json)                                  | Restoration receipt or read-only toolchain and asset convergence report                                                                                                                            |
-| `doctor --json`                                                            | [Doctor](Schemas/doctor.schema.json)                                    | `schemaVersion`, `ok`, `roots` with deployment checks and runtime observations                                                                                                                     |
-| `toolchain {list,trust,untrust} --json`                                    | [Toolchain](Schemas/toolchain.schema.json)                              | Version 1 inventory, trust review or trust receipt                                                                                                                                                 |
-| `plugin list --json`                                                       | [Plugin list](Schemas/plugin-list.schema.json)                          | `schemaVersion`, `kind: "plugins"`, `scope`, `plugins`                                                                                                                                             |
-| `plugin add --json`                                                        | [Plugin add](Schemas/plugin-add.schema.json)                            | `schemaVersion`, `kind: "pluginAdd"`, `scope`, `applied`, `synced`, `ok`, `declarationAction`, `declaration`, `results`                                                                            |
-| `plugin remove --json`                                                     | [Plugin remove](Schemas/plugin-remove.schema.json)                      | `schemaVersion`, `kind: "pluginRemove"`, `scope`, `applied`, `cleanup`, `ok`, `declarationAction`, `declaration`, `removedAgents`, `results`                                                       |
-| `plugin sync --json`                                                       | [Plugin sync](Schemas/plugin-sync.schema.json)                          | `schemaVersion`, `kind: "pluginSync"`, `scope`, `applied`, `ok`, `results`                                                                                                                         |
-| `component list --json`                                                    | [Components](Schemas/components-list.schema.json)                       | `schemaVersion`, `kind`, `scope`, `components`                                                                                                                                                     |
-| `component import --json`                                                  | [Import](Schemas/import.schema.json)                                    | `schemaVersion`, `kind`, `format`, `specificationStatus`, `sources`, `components`, `diagnostics`, `bindings`, `resources`                                                                          |
-| `mcp search --json`                                                        | [MCP registry search](Schemas/mcp-registry-page.schema.json)            | `schemaVersion`, `servers`                                                                                                                                                                         |
-| `mcp show --json`                                                          | [MCP registry server](Schemas/mcp-registry-server.schema.json)          | `schemaVersion`, `name`, `version`, `description`, `choices`                                                                                                                                       |
-| `mcp add --json`                                                           | [Update](Schemas/update.schema.json)                                    | `schemaVersion`, `scope`, `changed`, `skills`, `instructions`, `components`                                                                                                                        |
-| `doctor --source/--host --json`                                            | [Source credential status](Schemas/source-credential.schema.json)       | `schemaVersion`, `transport`, `availability`, and optional `scope`, `provider`, `effectiveHost`, `credentialSource`, `validation`                                                                  |
-| `cache info/clean/prune --json`                                            | [Download cache](Schemas/cache.schema.json)                             | See the inventory, preview and removal alternatives.                                                                                                                                               |
-| `package resolve --json`                                                   | [Marketplace resolution](Schemas/marketplace-resolution.schema.json)    | `schemaVersion`, `scope`, `roots`, `nodes`                                                                                                                                                         |
-| `package lock --json`, `package install/upgrade/remove --lock-only --json` | [Pending lock](Schemas/marketplace-pending.schema.json)                 | `schemaVersion`, `resolution`, `pendingDigest`, `changed`, `policyFindings`                                                                                                                        |
-| `package deploy --json`                                                    | [Update](Schemas/update.schema.json)                                    | Native changes from the pending lock                                                                                                                                                               |
-| `package install/upgrade/remove --json` for graph packages                 | [Marketplace preview](Schemas/marketplace-preview.schema.json)          | `schemaVersion`, `resolution`, `update`, `affectedRoots`, `pinChanges`                                                                                                                             |
-| `package install/upgrade/remove --json` for exact leaf packages            | [Update](Schemas/update.schema.json)                                    | `schemaVersion`, `scope`, `changed`, `skills`, `marketplaceChanges` when pins change                                                                                                               |
-| `mcp test --json`                                                          | [MCP test](Schemas/mcp-test.schema.json)                                | `schemaVersion`, `kind`, `transport`, `outcome`, `cleanupComplete`, `elapsed`, `tools`                                                                                                             |
+| Command                                                                    | Schema                                                                  | Required root fields                                                                                                                                                                 |
+| -------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `manifest --json`                                                          | [Manifest dump contract](ManifestDump.md)                               | Producer-owned manifest object                                                                                                                                                       |
+| `skill list --json`                                                        | [Installed list](Schemas/installed-list.schema.json)                    | `schemaVersion`, `kind: "installed"`, `scope`, `skills`                                                                                                                              |
+| `skill list <source> --json`                                               | [Source list](Schemas/source-list.schema.json)                          | `schemaVersion`, `kind: "source"`, `scope`, `source`, `skills`                                                                                                                       |
+| `update --json`, `skill update --json`                                     | [Update](Schemas/update.schema.json)                                    | `schemaVersion`, `scope`, `changed`, `skills`; top-level update also emits `instructions`, `components`                                                                              |
+| `instruction list --json`                                                  | [Managed instructions](Schemas/instructions-installed-list.schema.json) | `schemaVersion`, `kind: "installed"`, `scope`, `sections`, `targets`, `prompts`                                                                                                      |
+| `instruction list <source> --json`                                         | [Instruction source](Schemas/instructions-source-list.schema.json)      | `schemaVersion`, `kind: "source"`, `scope`, `source`, `sections`                                                                                                                     |
+| `instruction update --json`                                                | [Instruction update](Schemas/instructions-update.schema.json)           | `schemaVersion`, `scope`, `changed`, `instructions`                                                                                                                                  |
+| `instruction export --json`                                                | [Instruction export](Schemas/instructions-export.schema.json)           | `schemaVersion`, `scopes`                                                                                                                                                            |
+| `lifecycle … --json`                                                       | [Lifecycle reports](Schemas/lifecycle.schema.json)                      | `schemaVersion`, `kind` and fields for each command                                                                                                                                  |
+| `explain --json`                                                           | [Explain](Schemas/explain.schema.json)                                  | `schemaVersion`, `kind: "explain"`, `checkoutRoot`, `pure`, `repositoryManifestPresent`, `localOverlayPath`, `localOverlayStatus`, `profiles`, `components`, `warnings`, `conflicts` |
+| `install --json`                                                           | [Install](Schemas/install.schema.json)                                  | Restoration receipt or read-only restoration preview                                                                                                                                 |
+| `doctor --json`                                                            | [Doctor](Schemas/doctor.schema.json)                                    | `schemaVersion`, `ok`, `roots` with deployment checks                                                                                                                                |
+| `plugin list --json`                                                       | [Plugin list](Schemas/plugin-list.schema.json)                          | `schemaVersion`, `kind: "plugins"`, `scope`, `plugins`                                                                                                                               |
+| `plugin add --json`                                                        | [Plugin add](Schemas/plugin-add.schema.json)                            | `schemaVersion`, `kind: "pluginAdd"`, `scope`, `applied`, `synced`, `ok`, `declarationAction`, `declaration`, `results`                                                              |
+| `plugin remove --json`                                                     | [Plugin remove](Schemas/plugin-remove.schema.json)                      | `schemaVersion`, `kind: "pluginRemove"`, `scope`, `applied`, `cleanup`, `ok`, `declarationAction`, `declaration`, `removedAgents`, `results`                                         |
+| `plugin sync --json`                                                       | [Plugin sync](Schemas/plugin-sync.schema.json)                          | `schemaVersion`, `kind: "pluginSync"`, `scope`, `applied`, `ok`, `results`                                                                                                           |
+| `component list --json`                                                    | [Components](Schemas/components-list.schema.json)                       | `schemaVersion`, `kind`, `scope`, `components`                                                                                                                                       |
+| `component import --json`                                                  | [Import](Schemas/import.schema.json)                                    | `schemaVersion`, `kind`, `format`, `specificationStatus`, `sources`, `components`, `diagnostics`, `bindings`, `resources`                                                            |
+| `mcp search --json`                                                        | [MCP registry search](Schemas/mcp-registry-page.schema.json)            | `schemaVersion`, `servers`                                                                                                                                                           |
+| `mcp show --json`                                                          | [MCP registry server](Schemas/mcp-registry-server.schema.json)          | `schemaVersion`, `name`, `version`, `description`, `choices`                                                                                                                         |
+| `mcp add --json`                                                           | [Update](Schemas/update.schema.json)                                    | `schemaVersion`, `scope`, `changed`, `skills`, `instructions`, `components`                                                                                                          |
+| `doctor --source/--host --json`                                            | [Source credential status](Schemas/source-credential.schema.json)       | `schemaVersion`, `transport`, `availability`, and optional `scope`, `provider`, `effectiveHost`, `credentialSource`, `validation`                                                    |
+| `cache info/clean/prune --json`                                            | [Download cache](Schemas/cache.schema.json)                             | See the inventory, preview and removal alternatives.                                                                                                                                 |
+| `package resolve --json`                                                   | [Marketplace resolution](Schemas/marketplace-resolution.schema.json)    | `schemaVersion`, `scope`, `roots`, `nodes`                                                                                                                                           |
+| `package lock --json`, `package install/upgrade/remove --lock-only --json` | [Pending lock](Schemas/marketplace-pending.schema.json)                 | `schemaVersion`, `resolution`, `pendingDigest`, `changed`, `policyFindings`                                                                                                          |
+| `package deploy --json`                                                    | [Update](Schemas/update.schema.json)                                    | Native changes from the pending lock                                                                                                                                                 |
+| `package install/upgrade/remove --json` for graph packages                 | [Marketplace preview](Schemas/marketplace-preview.schema.json)          | `schemaVersion`, `resolution`, `update`, `affectedRoots`, `pinChanges`                                                                                                               |
+| `package install/upgrade/remove --json` for exact leaf packages            | [Update](Schemas/update.schema.json)                                    | `schemaVersion`, `scope`, `changed`, `skills`, `marketplaceChanges` when pins change                                                                                                 |
+| `mcp test --json`                                                          | [MCP test](Schemas/mcp-test.schema.json)                                | `schemaVersion`, `kind`, `transport`, `outcome`, `cleanupComplete`, `elapsed`, `tools`                                                                                               |
 
 An empty installed list:
 
@@ -1495,14 +1439,9 @@ The shared [instruction definitions](Schemas/instructions.schema.json) describe:
   recipient-only changes with identical file bytes and targets that need a missing lock recorded.
 
 Instruction file snapshots use the same `{ "kind": "file", "base64": "…" }` shape as skill files.
-Applied `install --json` reports restored skills, instructions and components when assets were
-published. `toolchainStage` reports completed, failed and skipped work and the asset publication
-outcome. `policyBlocked` identifies an organization policy refusal.
-
-Read-only install reports set `mode` to `dry-run` or `check`, with `dryRun: true` on dry runs. Both
-report `blocked`, `converged`, toolchain status and redacted asset rows with target paths, regions,
-statuses and fixed reason codes. With `--sync-plugins`, the preview reports vendor commands, setting
-keys and file actions. Setting values are omitted.
+Applied `install --json` reports restored skills, instructions and components. A read-only preview
+sets `dryRun: true`. With `--sync-plugins`, the preview reports vendor commands, setting keys and
+file actions. Setting values are omitted.
 
 `install` and top-level `update` include two optional arrays. `pruned` lists planned or completed
 removals with `path`, `kind`, `name` and an optional `region`. `driftedOrphans` identifies preserved
@@ -1515,11 +1454,6 @@ kind, name, source, destination, recipients, format, ownership, symbolic before/
 required binding names, resource hashes, effective readers and planned permission changes. Provider
 values are never included. Scoped skill and instruction reports retain their existing shapes. The
 definitions are CLI-owned and do not expose core's encoded lock objects.
-
-Top-level `update` includes `toolchainChanges` when portable pins would change or are pending. A row
-gives the toolchain `id`, available `before` and `after` pin details, and an `issue` of
-`unauthorized` or `unresolved` when a candidate needs further resolution. An omitted `after` without
-an issue means removal. Pending pin changes set `changed` to `true`.
 
 Instruction source listings add each file's `level`, `description` and `paths` beside its `heading`.
 The export report lists `scopes`, the user scope first, each with `scope`, absolute `root`, `status`

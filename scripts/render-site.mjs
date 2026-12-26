@@ -171,7 +171,7 @@ export function renderSite({ manifest, catalog, homeCopy, reference, demoSvgs })
   <!-- html-validate-disable-next prefer-native-element: The region is the section's keyboard scroll container. -->
   <div class="quick-look-frame" tabindex="0" role="region" aria-labelledby="quick-look"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="${escape(`${demo}terminal-dark.svg`)}">
-    <img src="${escape(`${demo}terminal-light.svg`)}" width="${demoSize.width}" height="${demoSize.height}" alt="${escape("Facet updates shared instructions and checks the workspace against facet.lock.")}" fetchpriority="high">
+    <img src="${escape(`${demo}terminal-light.svg`)}" width="${demoSize.width}" height="${demoSize.height}" alt="${escape("Facet updates shared instructions and previews restoration from facet.lock.")}" fetchpriority="high">
   </picture></div></section>`;
 
   const home = page(

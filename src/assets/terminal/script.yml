@@ -44,7 +44,7 @@ steps:
       Record findings.
   - run: 'git -C ~/team-rules commit -qam "docs: review tests"'
   - run: facet update --apply
-  - run: facet install --check
+  - run: facet install --dry-run
 expect:
   - file: ~/project/AGENTS.md
     contains: Review code and tests.
