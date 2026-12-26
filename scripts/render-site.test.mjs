@@ -165,6 +165,14 @@ test("uses the brand for the home document title and the catalog heading for soc
   assert.ok(documentation.includes(`<title>CLI Reference · ${site.name}</title>`));
 });
 
+test("preserves site-root-relative specification links in the CLI reference", () => {
+  const { documentation } = renderSite(inputs);
+  assert.ok(
+    documentation.includes('<a href="/spec/v0.1/schemas/manifest.schema.json">manifest schema</a>'),
+  );
+  assert.ok(documentation.includes('<a href="/spec/v0.1/">Kagome layout</a>'));
+});
+
 test("serves vendored images and escapes catalog values in both pages", () => {
   const candidate = structuredClone(inputs);
   const path = 'profile/assets/icon.png" data-injected="yes&<';

@@ -21,7 +21,7 @@ export function section(source, title, { heading = null } = {}) {
 }
 
 export function rewriteLink(href, { repository, revision, path, anchors }) {
-  if (/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(href)) return href;
+  if (href.startsWith("/") || /^[a-z][a-z\d+.-]*:/i.test(href)) return href;
   if (!repository || (href.startsWith("#") && anchors.has(decodeURIComponent(href.slice(1)))))
     return href;
   const base = new URL(`https://source.invalid/${path}`);
